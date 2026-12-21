@@ -27,7 +27,7 @@ RoleColorEverywhere uses gateway events and locally cached member, role and mess
 ### Set up automatic updates once
 
 1. Set up [Mica For Everyone](https://github.com/MicaForEveryone/MicaForEveryone) with Acrylic and enable Shader Background in Sunbird. [See the setup guide](RadiationGlass/README.md).
-2. [Add the catalog](#add-the-catalog) and enable **Radiation Interface 0.2.2** or later. Review the native code and HTTP permission. If you used the migration package and already have Glass 1.2.0 and Interface 0.2.2, you can skip the import.
+2. [Add the catalog](#add-the-catalog) and enable **Radiation Interface 0.2.2** or later. Review the native code and HTTP permission. If you used the migration package and already have Glass 1.2.0 or later with Interface 0.2.2 or later, you can skip the import.
 3. Open **Sunbird → Themes → Install from URL**. For a fresh installation, paste the following address once and select **Radiation Glass**.
 
    ```text

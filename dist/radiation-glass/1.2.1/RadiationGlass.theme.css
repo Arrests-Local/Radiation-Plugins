@@ -1,0 +1,909 @@
+/**
+ * @name Radiation Glass
+ * @description Spaced, frosted Radiation Glass panels with custom fonts and green controls. Requires Mica For Everyone (Acrylic) and Shader Background.
+ * @author Radiation Glass contributors, refact0r, Coolkie
+ * @version 1.2.1
+ * @source https://github.com/Arrests-Local/Radiation-Plugins/tree/main/RadiationGlass
+ * @mode dark
+ * @backdrop blur
+ * @param panel color #ffffff Panel tint
+ * @param border color #ffffff Hairline tint
+ * @param text color #ffffff Main text
+ * @param muted color #ffffff Secondary text
+ * @param accent color #189b5e Green accent
+ * @param accent_hover color #189b5e Green on hover
+ * @param accent_pressed color #189b5e Green when pressed
+ * @param link color #8adeff Links
+ * @param roundness number 1 0..2 Native corner scaling
+ * @param radiation_dots select 14px|-200px Interface - window buttons
+ * @param radiation_inbox select 21px|-200px Interface - Inbox
+ * @param radiation_left select 48px|14px Interface - left spacing
+ * @param radiation_right select 202px|162px Interface - right spacing
+ */
+
+/*
+ * For the glass effect, set Mica For Everyone to Acrylic.
+ * https://github.com/MicaForEveryone/MicaForEveryone
+ *
+ * Radiation Glass combines Midnight by refact0r with Discord Mica
+ * by Coolkie. Panel selectors adapted from Midnight for Sunbird:
+ * https://github.com/refact0r/midnight-discord/tree/master/phoenix
+ * https://github.com/PL7963/Discord-Mica
+ *
+ * Shader Background draws one light charcoal tint over Windows' blurred
+ * backdrop. The workspace and the gaps between panels keep that backdrop
+ * visible. The bundled font loads from fonts/radiation-glass in Sunbird's themes folder.
+ */
+
+:root {
+    --radiation-glass: var(--param-panel, #ffffff)0d;
+    --radiation-rail-glass: var(--param-panel, #ffffff)06;
+    --radiation-embed-glass: var(--param-panel, #ffffff)10;
+    --radiation-hairline: var(--param-border, #ffffff)29;
+    --radiation-soft-line: var(--param-border, #ffffff)16;
+    --radiation-flyout: #1e1e1e;
+    --radiation-control: #2d2d2d;
+    --radiation-control-hover: #363636;
+    --radiation-control-active: #414141;
+    --radiation-hover: #ffffff10;
+    --radiation-selected: #ffffff18;
+    --radiation-ink: #151515;
+    --radiation-text: var(--param-text, #ffffff);
+    --radiation-muted: var(--param-muted, #ffffff);
+    --radiation-accent: var(--param-accent, #189b5e);
+    --radiation-accent-hover: var(--param-accent_hover, #189b5e);
+    --radiation-accent-active: var(--param-accent_pressed, #189b5e);
+    --radius-scale: var(--param-roundness, 1);
+
+    /* Native palette aliases provide broad coverage on both Sunbird versions. */
+    --bg-tertiary: var(--background-base-lowest);
+    --bg-secondary: transparent;
+    --bg-primary: transparent;
+    --bg-elevated: var(--radiation-flyout);
+    --accent-color: var(--radiation-accent);
+    --text-normal: var(--radiation-text);
+    --text-muted: var(--radiation-muted);
+    --ui-border-color: var(--radiation-hairline);
+
+    /* Main surfaces and distinct, opaque menus, dialogs, and profiles. */
+    --app-frame-background: transparent;
+    --app-frame-border: var(--radiation-hairline);
+    --background-base-lowest: transparent;
+    --background-base-lower: #121212d9;
+    --background-base-low: var(--radiation-flyout);
+    --background-secondary-alt: transparent;
+    --chat-background-default: transparent;
+    --home-background: transparent;
+    --background-accent: var(--radiation-control);
+    --background-mod-muted: var(--radiation-hover);
+    --background-mod-normal: var(--radiation-glass);
+    --background-mod-strong: var(--radiation-selected);
+    --background-mod-subtle: var(--radiation-hover);
+    --background-surface-high: var(--radiation-flyout);
+    --background-surface-higher: var(--radiation-flyout);
+    --background-surface-highest: var(--radiation-flyout);
+    --bg-surface-raised: var(--radiation-flyout);
+    --card-background-default: var(--radiation-flyout);
+    --card-secondary-bg: var(--radiation-control);
+    --modal-background: var(--radiation-flyout);
+    --modal-footer-background: #252525;
+    --user-profile-overlay-background: var(--radiation-flyout);
+    --user-profile-toolbar-background: var(--radiation-flyout);
+    --background-code: var(--radiation-flyout);
+    --embed-background-default: var(--radiation-embed-glass);
+    --background-scrim: #000000b2;
+
+    /* Text, inputs, and fine outlines. */
+    --text-default: var(--radiation-text);
+    --text-strong: var(--radiation-text);
+    --text-subtle: var(--radiation-muted);
+    --icon-default: var(--radiation-text);
+    --icon-muted: var(--radiation-muted);
+    --icon-strong: var(--radiation-text);
+    --icon-subtle: var(--radiation-muted);
+    --channel-icon: var(--radiation-text);
+    --channels-default: var(--radiation-text);
+    --channel-text-area-placeholder: var(--radiation-muted);
+    --channeltextarea-background: var(--radiation-glass);
+    --input-background-default: var(--radiation-glass);
+    --input-border-default: var(--radiation-hairline);
+    --input-border-hover: var(--radiation-muted);
+    --input-border-active: var(--radiation-accent);
+    --input-text-default: var(--radiation-text);
+    --input-placeholder-text-default: var(--radiation-muted);
+    --border-subtle: var(--radiation-soft-line);
+    --border-normal: var(--radiation-hairline);
+    --border-strong: var(--radiation-hairline);
+    --border-focus: var(--radiation-accent);
+
+    /* Controls keep dark lettering on cyan and light lettering on charcoal. */
+    --control-primary-background-default: var(--radiation-accent);
+    --control-primary-background-hover: var(--radiation-accent-hover);
+    --control-primary-background-active: var(--radiation-accent-active);
+    --control-primary-text-default: var(--radiation-ink);
+    --control-primary-text-hover: var(--radiation-ink);
+    --control-primary-text-active: var(--radiation-ink);
+    --control-primary-icon-default: var(--radiation-ink);
+    --control-primary-icon-hover: var(--radiation-ink);
+    --control-primary-icon-active: var(--radiation-ink);
+    --control-secondary-background-default: var(--radiation-control);
+    --control-secondary-background-hover: var(--radiation-control-hover);
+    --control-secondary-background-active: var(--radiation-control-active);
+    --control-secondary-border-default: #3c3c3c;
+    --control-secondary-border-hover: var(--radiation-hairline);
+    --control-secondary-text-default: var(--radiation-text);
+    --control-secondary-text-hover: var(--radiation-text);
+    --control-secondary-icon-default: var(--radiation-muted);
+    --control-secondary-icon-hover: var(--radiation-text);
+    --interactive-background-hover: var(--radiation-hover);
+    --interactive-background-selected: var(--radiation-selected);
+    --interactive-text-active: var(--radiation-text);
+    --interactive-text-default: var(--radiation-muted);
+    --interactive-text-hover: var(--radiation-text);
+    --text-link: var(--param-link, #8adeff);
+    --text-brand: var(--radiation-accent);
+
+    /* Keep the neutral row highlight separate from the unboxed mention text. */
+    --mention-foreground: #aebaf4;
+    --mention-background: #00000000;
+    --message-mentioned-background-default: #97979f1f;
+    --message-mentioned-background-hover: #97979f29;
+    --message-highlight-background-default: #97979f29;
+    --message-highlight-background-hover: #97979f33;
+    --message-background-hover: #0000001a;
+    --reaction-background-reacted-default: #4aa8bd29;
+    --reaction-background-reacted-hover: #4aa8bd40;
+    --reaction-border-reacted-default: #4aa8bd;
+    --reaction-text-reacted-default: var(--radiation-text);
+}
+
+/* Static font files preserve the weights the native text renderer asks for. */
+@font-face { font-family: "FitMani"; src: url("fonts/radiation-glass/RadiationFit-Regular.ttf"); }
+@font-face { font-family: "FitMani"; src: url("fonts/radiation-glass/RadiationFit-Medium.ttf"); }
+@font-face { font-family: "FitMani"; src: url("fonts/radiation-glass/RadiationFit-SemiBold.ttf"); }
+@font-face { font-family: "FitMani"; src: url("fonts/radiation-glass/RadiationFit-Bold.ttf"); }
+@font-face { font-family: "FitMani"; src: url("fonts/radiation-glass/RadiationFit-ExtraBold.ttf"); }
+/* Keep native message author metrics. Use Figtree on the surrounding UI. */
+#rail-nav *::text,
+#channel-header *::text,
+#sidebar *::text,
+#channel-list* *::text,
+#member-list-aside *::text,
+#dm-profile-aside *::text,
+#friends-tab-panel *::text,
+#friends-active-now *::text,
+#composer-area *::text,
+#chat-divider *::text,
+#message-content-*::text,
+#message-content-* *::text,
+#user-panel* *::text {
+    font-family: "FitMani";
+}
+
+#workspace,
+#title-bar,
+#title-bar-strip {
+    background: transparent;
+}
+
+#rail-nav > #rail,
+#chat-pane,
+#member-list-aside,
+#friends-tab-panel,
+#friends-active-now,
+#dm-profile-aside,
+#channel-header,
+#friends-header,
+#friends-main > div:not(:nth-child(2)) {
+    background: var(--radiation-glass);
+    border: 1px solid var(--radiation-soft-line);
+    border-radius: 16px;
+}
+
+/* Clear Phoenix's fade at the pane's own paint level, above the composer. */
+#chat-pane > ::box {
+    background: transparent;
+}
+
+
+/* The 0x29 paint tint multiplies the date and hairline alpha to 0x0d and 0x16. */
+#chat-divider,
+#chat-divider > div:first-child,
+#chat-divider > div:nth-child(2):not(:last-child),
+#chat-divider > div:first-child > div:first-child,
+#chat-divider > div:first-child > div:nth-child(2):not(:last-child) {
+    background-tint: #ffffff51;
+    border-radius: 4px;
+}
+/* Tint Phoenix's nested unread badge, even when wrapped in a single child. */
+#chat-divider::box,
+#chat-divider *::box {
+    background-tint: #ffffff29;
+}
+#chat-divider::icon,
+#chat-divider *::icon,
+#chat-divider svg {
+    color: #ffffff29;
+}
+#chat-divider::text,
+#chat-divider *::text {
+    color: #ffffff;
+}
+/* One physical pixel on either side of the date. No stroke behind the text. */
+#chat-divider {
+    position: relative;
+}
+#chat-divider::before,
+#chat-divider::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    height: 1dpx;
+    background: #ffffff89;
+}
+#chat-divider::before {
+    left: 0;
+    right: 50%;
+    margin-right: 60px;
+}
+#chat-divider::after {
+    left: 50%;
+    right: 0;
+    margin-left: 60px;
+}
+/* Phoenix paints the mention marker alongside the reply row background. */
+#chat-row* > * > * > * > * > * > * > div:first-child::box {
+    background-tint: #97979f;
+}
+
+/* The call and its text sidebar each use one glass surface. */
+#call-view,
+#thread-pane {
+    background: var(--radiation-glass);
+    border: 1px solid var(--radiation-soft-line);
+    border-radius: 16px;
+    overflow: clip;
+}
+
+#call-view #call-video-grid,
+#call-view #video-grid,
+#call-view #video-grid-scroll,
+#thread-pane #thread-pane-channel,
+#thread-pane #thread-header,
+#thread-pane #chat-pane {
+    background: transparent;
+    border-width: 0;
+}
+
+#call-view #call-video-grid > ::box,
+#call-view #video-grid > ::box,
+#call-view #video-grid-scroll > ::box,
+#thread-pane #thread-pane-channel > ::box {
+    background: transparent;
+}
+
+/* Round Discord's embed frames and their painted backgrounds. */
+#embed-frame,
+#embed-frame-*,
+#embed-article-* {
+    border-radius: 12px;
+    overflow: clip;
+}
+
+#embed-frame > ::box,
+#embed-frame-* > ::box,
+#embed-article-* > ::box {
+    border-radius: 12px;
+}
+
+/* The body occupies the space left by the old title and navigation controls. */
+#app-body {
+    position: relative;
+    background: transparent;
+    padding-left: 12px;
+    padding-right: 12px;
+    padding-bottom: 12px;
+    margin-top: -20px;
+}
+
+#title-bar > div:nth-child(2):not(#window-controls),
+#title-bar > div:nth-child(3):not(#window-controls),
+#title-bar > div:nth-child(4) > div:nth-child(3):not(#inbox):not(#window-controls),
+#title-bar #help,
+#title-bar #help-link,
+#title-bar #staff-help-popout,
+#title-bar-strip #help,
+#title-bar-strip #help-link,
+#nav-back,
+#nav-forward {
+    display: none;
+}
+
+/* Keep Help outside the window hit area without reflowing Inbox. */
+#title-bar button:last-child:not(#inbox):not(#win-close):not(#win-minimize):not(#win-maximize) {
+    position: relative;
+    top: -200px;
+    pointer-events: none;
+}
+/* Align utility actions with the chat toolbar. */
+#title-bar #inbox {
+    background: transparent;
+    border-width: 0;
+    position: relative;
+    top: 13px;
+}
+
+/* Clear the native title strip's fills and separator before styling its actions. */
+#title-bar,
+#title-bar-strip,
+#title-bar *,
+#title-bar-strip *,
+#title-bar ::box,
+#title-bar-strip ::box {
+    border-width: 0;
+    border-color: transparent;
+}
+
+#title-bar div,
+#title-bar-strip div {
+    background: transparent;
+}
+
+/* The anonymous divider precedes the three window buttons. */
+#window-controls div:nth-last-child(4):not([id]) {
+    opacity: 0;
+}
+
+/* Reserve the Inbox gap in layout so Search stays inside the toolbar. */
+#channel-header > div:last-child > div:last-child {
+    margin-left: 40px;
+}
+#title-bar #inbox {
+    left: -270px;
+    top: var(--param-radiation_inbox, 21px);
+}
+/* Suppress the loose title icons at paint time and keep Inbox visible. */
+#title-bar::icon,
+#title-bar *::icon,
+#title-bar svg,
+#title-bar-strip::icon,
+#title-bar-strip *::icon,
+#title-bar-strip svg {
+    color: transparent;
+}
+
+#title-bar #inbox::icon,
+#title-bar #inbox *::icon,
+#title-bar #inbox svg {
+    color: var(--radiation-text);
+}
+
+/* Align the dots with Inbox while keeping Phoenix's window buttons clickable. */
+#win-minimize,
+#win-maximize,
+#win-close {
+    position: relative;
+    top: var(--param-radiation_dots, 14px);
+    left: -48px;
+    background: transparent;
+    border-width: 0;
+    border-radius: 16px;
+}
+
+#win-minimize:hover,
+#win-maximize:hover,
+#win-close:hover {
+    background: transparent;
+    border-width: 0;
+}
+
+#win-minimize::icon,
+#win-maximize::icon,
+#win-close::icon,
+#win-minimize *::icon,
+#win-maximize *::icon,
+#win-close *::icon,
+#win-minimize svg,
+#win-maximize svg,
+#win-close svg {
+    color: transparent;
+}
+
+#win-minimize::before,
+#win-maximize::before,
+#win-close::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 14px;
+    height: 14px;
+    border-radius: 7px;
+}
+
+#win-minimize::before { background: #c9ab56; }
+#win-maximize::before { background: #4ab494; }
+#win-close::before { background: #da7d9b; }
+
+/* Continue the glass behind Inbox and the floating window controls. */
+#channel-header {
+    margin-right: 0;
+    padding-right: 162px;
+}
+#friends-header {
+    margin-right: 0;
+}
+
+/* Keep Inbox and the window controls on the same glass as the thread title. */
+#thread-pane {
+    background: transparent;
+    border-width: 0;
+}
+
+#thread-pane #thread-header,
+#thread-pane #chat-pane {
+    background: var(--radiation-glass);
+    border: 1px solid var(--radiation-soft-line);
+    border-radius: 16px;
+    overflow: clip;
+}
+
+#thread-pane #thread-header {
+    width: auto;
+    margin-right: 0;
+    padding-left: var(--param-radiation_left, 48px);
+    padding-right: var(--param-radiation_right, 202px);
+    margin-bottom: 12px;
+    align-items: center;
+}
+#thread-header #thread-close {
+    border-radius: 16px;
+    background: var(--radiation-glass);
+    border: 1px solid var(--radiation-soft-line);
+}
+#thread-header #thread-close:hover {
+    background: var(--radiation-selected);
+}
+/* Keep the native reconnect action and dismiss target together. */
+#voice-last-session-notice {
+    position: relative;
+    left: -37px;
+    width: 500px;
+    max-width: 70%;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 5px;
+    margin-bottom: 17px;
+    height: 38px;
+    background: var(--radiation-glass);
+    border: 1px solid var(--radiation-soft-line);
+    border-radius: 16px;
+    overflow: clip;
+}
+
+#voice-last-session-notice > *::box {
+    background: transparent;
+    border-radius: 12px;
+}
+
+/* Keep the notice surface full width. Reserve space inside for Inbox and
+   the window buttons, with the dismiss action to their left. */
+#spotify-paused-notice {
+    width: auto;
+    margin-left: 5px;
+    margin-right: 0;
+    margin-bottom: 12px;
+    padding-right: 202px;
+    height: 48px;
+    background: var(--radiation-glass);
+    border: 1px solid var(--radiation-soft-line);
+    border-radius: 16px;
+    overflow: clip;
+}
+
+#spotify-paused-notice > ::box {
+    background: transparent;
+}
+
+#spotify-paused-notice {
+    padding-top: 5px;
+}
+
+#spotify-paused-notice > *::box {
+    background: transparent;
+    border-width: 0;
+}
+
+/* Clear the native toolbar fade without clearing the header's glass. */
+#channel-header > div:not([id]),
+#channel-header > div:not([id]) > div:not([id]) {
+    background: transparent;
+}
+
+/* Phoenix shortens the rail's slot as the command and voice panels grow. */
+#rail-nav {
+    width: 66px;
+    padding-bottom: 14px;
+    overflow: visible;
+}
+
+#rail-nav > #rail {
+    background: var(--radiation-rail-glass);
+    padding-top: 10px;
+}
+
+#rail-list > div,
+#rail-list > div > div:not([id]) {
+    max-width: 64px;
+}
+
+#home,
+#guild,
+#folder,
+#rail-add,
+#rail-discover {
+    width: 64px;
+}
+
+#folder-items {
+    left: 4px;
+}
+
+#rail-nav > div:nth-child(4) {
+    display: none;
+}
+
+#sidebar-nav {
+    margin-left: 5px;
+    margin-right: 0;
+    margin-bottom: 24px;
+    padding-bottom: 12px;
+    width: auto;
+    overflow: clip;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 16px;
+}
+
+/* The channel scroller tracks the footer's height. Its glass joins the banner
+   below the server header. */
+#sidebar-nav::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: -1px;
+    right: 1px;
+    height: 37.5px;
+    background: var(--radiation-glass);
+    border: 1px solid var(--radiation-soft-line);
+    border-bottom-width: 0;
+    border-radius: 16px 16px 0 0;
+}
+
+#sidebar-nav #channels > div:first-child {
+    margin-top: -12px;
+    margin-left: -0.5px;
+    margin-right: -4px;
+    padding-top: 12px;
+    background: var(--radiation-glass);
+    border: 1px solid var(--radiation-soft-line);
+    border-top-width: 0;
+    border-radius: 0 0 16px 16px;
+    overflow: clip;
+}
+
+/* Phoenix casts a shadow from this wrapper. Its positioned artwork can paint outside it. */
+#sidebar-nav > div:not([id]) > div:not([id]):first-child {
+    height: 0;
+    overflow: visible;
+}
+
+/* Round the artwork without changing the scroller's square join. */
+#sidebar-nav::image,
+#sidebar-nav > ImageElement::image,
+#guild-banner,
+#guild-banner::image,
+#guild-banner-hover::image {
+    border-top-left-radius: 15px;
+    border-top-right-radius: 15px;
+}
+
+/* Hide the shade layers both when Phoenix lays out a container and when it lays out an image. */
+#guild-header-ellipse,
+#guild-banner-backdrop,
+#guild-banner-glass,
+#guild-header-glass,
+#guild-header-ellipse node,
+#guild-banner-backdrop node,
+#guild-banner-glass node,
+#guild-header-glass node,
+#guild-banner-hover > node,
+#sidebar-nav > svg,
+#guild-banner > svg {
+    display: none;
+}
+
+#guild-header,
+#guild-header::box,
+#guild-header-ellipse::box,
+#guild-banner::box,
+#guild-banner-backdrop::box,
+#guild-banner-glass::box,
+#guild-banner-hover::box,
+#guild-header-glass::box {
+    background: transparent;
+}
+
+#sidebar-nav > div > div:nth-child(4) {
+    border-top-width: 0;
+}
+
+#app-body > ::box {
+    border-width: 0;
+}
+
+/* The full left column has room for the profile name and voice controls. */
+#user-panels {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: auto;
+    background: transparent;
+    border: 1px solid transparent;
+}
+
+/* Reach the rail, channel list and chat edges from Phoenix's inset footer. */
+#user-panels::before {
+    content: "";
+    position: absolute;
+    inset: -1px -7px -9px -9px;
+    background: var(--radiation-glass);
+    border: 1px solid var(--radiation-soft-line);
+    border-radius: 16px;
+}
+
+#user-panels > #account-row {
+    position: relative;
+    top: 4px;
+}
+
+#user-panels > div,
+#user-panels #voice-panel,
+#user-panels #rtc-panel {
+    background: transparent;
+}
+
+/* Keep sponsored Quest and post-game promos out of the voice footer. */
+#user-panels #quest-bar,
+#user-panels #quest-bar-container,
+#user-panels #game-exit-promo {
+    display: none;
+}
+
+/* The game activity card shares the glass painted by the footer. */
+#user-panels #activity-panel,
+#user-panels #activity-panel::box,
+#user-panels #activity-panel > ::box,
+#user-panels #activity-panel-card > ::box,
+#user-panels #activity-card-body > ::box,
+#user-panels #activity-panel-card #hover-layer,
+#user-panels #activity-panel-card,
+#user-panels #activity-panel-card::box,
+#user-panels #activity-card-body,
+#user-panels #activity-card-body::box {
+    background: transparent;
+}
+
+#user-panels #voice-panel {
+    border: 1px solid var(--radiation-soft-line);
+    border-radius: 12px;
+}
+
+#user-panels #rtc-camera,
+#user-panels #rtc-stream,
+#user-panels #rtc-activities,
+#user-panels #rtc-soundboard {
+    border: 1px solid var(--radiation-soft-line);
+}
+
+#user-panels #rtc-camera::box,
+#user-panels #rtc-stream::box,
+#user-panels #rtc-activities::box,
+#user-panels #rtc-soundboard::box {
+    background: var(--radiation-glass);
+}
+
+#user-panels #rtc-camera:hover,
+#user-panels #rtc-stream:hover,
+#user-panels #rtc-activities:hover,
+#user-panels #rtc-soundboard:hover {
+    border-color: var(--radiation-hairline);
+}
+
+/* Clear the full-width wrappers so they cannot paint over the gutters. */
+#app-body > div > div:not([id]) {
+    background: transparent;
+    border-width: 0;
+    margin-left: 12px;
+}
+
+#app-body > div > div:not([id]) > div:not([id]):nth-child(1) {
+    background: transparent;
+    gap: 12px;
+}
+
+#member-list-aside {
+    width: auto;
+    margin-right: 12px;
+}
+
+#side-panel-dm-profile,
+#friends-active-now {
+    margin-left: 12px;
+}
+
+#friends-main,
+#friends-main > div:nth-child(2) {
+    background: transparent;
+}
+
+/* The current Friends toolbar renders before the second child, the list row.
+   Space those rows here, since the toolbar has no separate layout ID. */
+#friends-main {
+    margin-left: -12px;
+    width: auto;
+    gap: 12px;
+}
+
+/* Keep New Group DM one icon slot left of Inbox. The Active Now cap puts
+   the end of the search field just past Inbox without moving it in chat. */
+#friends-new-gdm {
+    margin-right: 450px;
+}
+
+#friends-active-now {
+    max-width: 396px;
+}
+
+/* Tint the DM launcher's own paint layer. Exclude list and navigation rows. */
+#sidebar-nav > #dm* > *:not(#dm-list*):not(#dm-friends*) > *:not(#dm-list*):not(#dm-friends*) > ::box {
+    background-tint: var(--radiation-glass);
+    border-color: var(--radiation-hairline);
+    border-radius: 8px;
+}
+
+/* User Settings sits over dimmed chat. Keep a single translucent navigation fill. */
+#dom-user-settings,
+#user-settings-view,
+#us-frame,
+#us-frame > div:not([id]),
+#us-sidebar*,
+#user-settings-sidebar*,
+#us-profile-card,
+#settings-sidebar-nav,
+#us-sidebar-native > div:not([id]) > div:not([id]),
+#us-sidebar* > div:not([id]),
+#user-settings-sidebar > div:not([id]) {
+    background: transparent;
+}
+
+#us-sidebar {
+    background: transparent;
+}
+
+/* Keep the settings page and floating surfaces solid. */
+#us-content,
+#us-content-parity,
+#user-settings-content,
+#us-content-header,
+#menu-surface,
+#popout-surface {
+    background: var(--radiation-flyout);
+}
+
+#profiles-card {
+    background: #191919;
+}
+
+/* The scroll viewport ends above the glass composer. */
+#chat-pane #messages-scroller,
+#chat-pane #official-messages-scroller {
+    margin-bottom: 32px;
+}
+
+#composer-area {
+    padding-top: 16px;
+}
+
+#composer-area > div:not([id]):not(:nth-child(3)) {
+    background: var(--radiation-glass);
+    border: 1px solid var(--radiation-soft-line);
+    border-radius: 12px;
+}
+
+#composer-area > div:not([id]):not(:nth-child(3)) > div:nth-child(2) {
+    border-radius: 12px;
+}
+
+#member-app-tag,
+#dm-official {
+    background: #4aa8bd;
+    color: var(--radiation-ink);
+}
+
+#member-app-tag svg,
+#dm-official svg {
+    color: var(--radiation-ink);
+}
+
+/* Float the unread bar inside the chat panel with space for the scrollbar. */
+#chat-pane #new-messages-bar-controls {
+    top: 10px;
+    left: 10px;
+    right: 18px;
+    width: auto;
+}
+
+#chat-pane #new-messages-bar,
+#chat-pane #new-messages-bar::box,
+#chat-pane #new-messages-bar-controls,
+#chat-pane #new-messages-bar-controls::box,
+#chat-pane #new-messages-bar-frame,
+#chat-pane #new-messages-bar-frame::box {
+    border-radius: 9px;
+}
+
+#new-messages-bar-frame {
+    background: var(--radiation-accent);
+    color: var(--radiation-ink);
+}
+
+/* Windows handles the blur. The shader only tints the backdrop. */
+@shader background {
+    @fragment
+    fn main() -> @location(0) vec4f {
+        return vec4f(0.0235, 0.0235, 0.0235, 0.42);
+    }
+}
+
+/*
+ * MIT License
+ *
+ * Copyright (c) 2025 refact0r
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in all
+ * copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ * SOFTWARE.
+ */
+
+/* Keep the reaction hover card distinct from the gray reply marker. */
+#reaction-tooltip*,
+#conjure-reaction-tooltip-card-* {
+    background: #181818ed;
+    border: 1px solid var(--radiation-soft-line);
+    border-radius: 12px;
+}
+#reaction-tooltip*::box,
+#conjure-reaction-tooltip-card-*::box {
+    background: #181818ed;
+    border-radius: 12px;
+}
+#reaction-tooltip* #emoji-details-toggle,
+#conjure-reaction-tooltip-card-* #emoji-details-toggle {
+    background: var(--radiation-hover);
+    border-radius: 8px;
+}

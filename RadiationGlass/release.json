@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Radiation Glass",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "files": [
     {
       "path": "fonts/radiation-glass/OFL-Figtree.txt",
@@ -35,8 +35,11 @@
     },
     {
       "path": "RadiationGlass.theme.css",
-      "size": 25582,
-      "sha256": "369e0e29aebb9391e078e273972b7ca88ecf09bf751937da8788b6c0c01837bc"
+      "size": 26263,
+      "sha256": "1546ae289b71161eba1f3b5d35ec1aca76f4a30f97727359cf687fe1ddb4ce7f"
     }
-  ]
+  ],
+  "previous": {
+    "1.2.0": "369e0e29aebb9391e078e273972b7ca88ecf09bf751937da8788b6c0c01837bc"
+  }
 }

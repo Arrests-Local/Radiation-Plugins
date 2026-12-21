@@ -1,4 +1,4 @@
-# Radiation Glass 1.2.0
+# Radiation Glass 1.2.1
 
 A Windows 11 glass theme for Discord Phoenix with Sunbird 0.8.6 or later. It uses a single layout for text and voice chat, green controls, translucent panels and five local font weights. Radiation Interface 0.2.2 adds automatic theme updates and context-sensitive controls. Window Controls keeps the glass effect when maximized.
 

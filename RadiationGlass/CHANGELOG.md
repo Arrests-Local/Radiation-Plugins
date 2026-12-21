@@ -1,5 +1,10 @@
 # Radiation Glass releases
 
+## 1.2.1
+
+- The Friends toolbar and “Find or start a conversation” now use the same translucent glass as the rest of the view.
+- New Group DM sits just left of Inbox above the end of the Friends search field, clear of the window controls.
+
 ## 1.2.0
 
 - One stylesheet supports normal chat, voice side chat and expanded images through Sunbird theme parameters.

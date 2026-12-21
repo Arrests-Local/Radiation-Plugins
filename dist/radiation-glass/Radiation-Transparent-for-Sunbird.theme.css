@@ -2,7 +2,7 @@
  * @name Radiation Glass
  * @description Spaced, frosted Radiation Glass panels with custom fonts and green controls. Requires Mica For Everyone (Acrylic) and Shader Background.
  * @author Radiation Glass contributors, refact0r, Coolkie
- * @version 1.2.0
+ * @version 1.2.1
  * @source https://github.com/Arrests-Local/Radiation-Plugins/tree/main/RadiationGlass
  * @mode dark
  * @backdrop blur
@@ -193,7 +193,8 @@
 #friends-active-now,
 #dm-profile-aside,
 #channel-header,
-#friends-header {
+#friends-header,
+#friends-main > div:not(:nth-child(2)) {
     background: var(--radiation-glass);
     border: 1px solid var(--radiation-soft-line);
     border-radius: 16px;
@@ -431,7 +432,6 @@
 }
 #friends-header {
     margin-right: 0;
-    padding-right: 202px;
 }
 
 /* Keep Inbox and the window controls on the same glass as the thread title. */
@@ -747,13 +747,29 @@
     background: transparent;
 }
 
+/* The current Friends toolbar renders before the second child, the list row.
+   Space those rows here, since the toolbar has no separate layout ID. */
 #friends-main {
     margin-left: -12px;
     width: auto;
+    gap: 12px;
 }
 
-#friends-header {
-    margin-bottom: 12px;
+/* Keep New Group DM one icon slot left of Inbox. The Active Now cap puts
+   the end of the search field just past Inbox without moving it in chat. */
+#friends-new-gdm {
+    margin-right: 450px;
+}
+
+#friends-active-now {
+    max-width: 396px;
+}
+
+/* Tint the DM launcher's own paint layer. Exclude list and navigation rows. */
+#sidebar-nav > #dm* > *:not(#dm-list*):not(#dm-friends*) > *:not(#dm-list*):not(#dm-friends*) > ::box {
+    background-tint: var(--radiation-glass);
+    border-color: var(--radiation-hairline);
+    border-radius: 8px;
 }
 
 /* User Settings sits over dimmed chat. Keep a single translucent navigation fill. */
