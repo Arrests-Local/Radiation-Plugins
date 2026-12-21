@@ -12,6 +12,30 @@
     "sha256": "e5b35e7b0769cf132d4c30bcebcf813911d49c8cc57b5ef7666964d731ea18c8"
   },
   {
+    "name": "radiation-window-controls",
+    "version": "0.2.0",
+    "platform": [
+      "windows-x86_64"
+    ],
+    "format": "js",
+    "description": "Hide duplicate Windows caption buttons and preserve maximized glass with Auto Fit. Disable legacy window helpers first.",
+    "warning": "Native code runs inside Discord. Crashes, data loss and account restrictions are possible. Use at your own risk. GPL-3.0-only, no warranty. See LICENSE sections 15-17.",
+    "url": "https://raw.githubusercontent.com/Arrests-Local/Radiation-Plugins/main/dist/radiation-window-controls/0.2.0/radiation-window-controls.js",
+    "sha256": "1cd5f64eab89259f5814b9a46e91f2a27bfd5dc901b12ee1023681430c701c9c"
+  },
+  {
+    "name": "radiation-interface",
+    "version": "0.2.2",
+    "platform": [
+      "windows-x86_64"
+    ],
+    "format": "js",
+    "description": "Hide Inbox in voice chat, hide dots on images and automatically update Radiation Glass CSS and fonts from GitHub. Requires Sunbird 0.8.6+.",
+    "warning": "Native code runs inside Discord. Crashes, data loss and account restrictions are possible. Use at your own risk. GPL-3.0-only, no warranty. See LICENSE sections 15-17.",
+    "url": "https://raw.githubusercontent.com/Arrests-Local/Radiation-Plugins/main/dist/radiation-interface/0.2.2/radiation-interface.js",
+    "sha256": "321ba08a01cb30ea7ee07b39e47e18ae12b950128e4126697ccbb66d304ea751"
+  },
+  {
     "name": "role-color-everywhere",
     "version": "0.2.9",
     "platform": [

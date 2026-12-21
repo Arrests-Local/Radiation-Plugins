@@ -6,3 +6,7 @@ check.dll
 voice-color-check.dll
 node_modules/
 .DS_Store
+window-check.exe
+# Unreleased local test builds
+/dist/radiation-interface/0.2.0/
+/dist/radiation-interface/0.2.1/

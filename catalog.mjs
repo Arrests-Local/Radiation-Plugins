@@ -12,6 +12,8 @@ const base = 'https://raw.githubusercontent.com/Arrests-Local/Radiation-Plugins/
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 const plugins = [
   ['AlwaysAnimate', 'always-animate', 'always-animate.dll', 'localOnly'],
+  ['RadiationWindowControls', 'radiation-window-controls', 'radiation-window-controls.dll', 'localOnly'],
+  ['RadiationInterface', 'radiation-interface', 'radiation-interface.dll', 'localOnly'],
   ['RoleColorEverywhere', 'role-color-everywhere', 'voice-color.dll', 'cacheOnlyUrl']
 ];
 

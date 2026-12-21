@@ -1,20 +1,44 @@
 # Radiation Plugins for Sunbird
 
 > [!WARNING]
-> **Use at your own risk.** Both plugins run native code with Discord's access to your computer and account. A bad or incompatible build can cause crashes, data loss or exposure of private information. Client modifications can put your account at risk. Review [Discord's Terms](https://discord.com/terms), back up your settings and approve only builds you trust.
+> **Use at your own risk.** These plugins run native code with Discord's access to your computer and account. A bad or incompatible build can cause crashes, data loss or exposure of private information. Client modifications can put your account at risk. Review [Discord's Terms](https://discord.com/terms), back up your settings and approve only builds you trust.
 >
 > **[GNU GPL version 3 only](LICENSE) · No warranty.** The software is provided as is. Sections 15–17 of the license disclaim warranties and limit the liability of copyright holders and contributors for damages, subject to applicable law and any written commitments. Those limits may not apply in every situation.
 
-Two optional Discord Phoenix plugins for Windows x64. Each works independently with Sunbird. You can use any theme.
+Four optional Discord Phoenix plugins for Windows x64 with Sunbird. AlwaysAnimate and RoleColorEverywhere work with any theme. The two Radiation plugins are designed for a compatible glass layout. The [Radiation Glass theme](RadiationGlass) can update automatically through Radiation Interface. Personal profiles and backups stay private.
 
 | Plugin | Version | What changes |
 | --- | --- | --- |
 | [AlwaysAnimate](AlwaysAnimate) | 0.1.6 | Animated server icons and banners play without hovering. Matching loops stay in sync. |
 | [RoleColorEverywhere](RoleColorEverywhere) | 0.2.9 | Voice names and posted @mentions use role colors and gradients. Speaking brightens names. Regular messages keep their text color. |
+| [Radiation Window Controls](RadiationWindowControls) | 0.2.0 | Suppresses duplicate caption buttons on Radiation Glass and adds a one-pixel Auto Fit inset when maximized. |
+| [Radiation Interface](RadiationInterface) | 0.2.2 | Hides Inbox during voice chat and the window dots over expanded images. Checks GitHub for Radiation Glass theme and font updates. |
 
-Both builds support Phoenix **2.0.101652** and **2.0.101321**. The current pair was tested live on 2.0.101652 with Sunbird 0.8.6. New Phoenix builds can change the renderer. Check compatibility before updating.
+**Upgrading from the older Radiation setup?** Use your Radiation migration ZIP once before relying on the catalog. The catalog cannot retire your old startup helpers or convert the two private theme files. Running duplicate window managers or layout plugins can cause conflicts. The migration links all four plugins to this catalog.
+
+AlwaysAnimate and RoleColorEverywhere support Phoenix **2.0.101652** and **2.0.101321**. The current pair was tested live on 2.0.101652 with Sunbird 0.8.6. The two window plugins target Sunbird 0.8.6 on Windows x64. New Phoenix builds can change the renderer. Check compatibility before updating.
 
 RoleColorEverywhere uses gateway events and locally cached member, role and message data. AlwaysAnimate changes animation playback. Neither plugin needs a separate login.
+
+## Radiation Glass
+
+[Theme setup and credits](RadiationGlass/README.md) · [Changes](RadiationGlass/CHANGELOG.md) · [Windows package](dist/radiation-glass/Radiation-Glass.zip)
+
+### Set up automatic updates once
+
+1. Set up [Mica For Everyone](https://github.com/MicaForEveryone/MicaForEveryone) with Acrylic and enable Shader Background in Sunbird. [See the setup guide](RadiationGlass/README.md).
+2. [Add the catalog](#add-the-catalog) and enable **Radiation Interface 0.2.2** or later. Review the native code and HTTP permission. If you used the migration package and already have Glass 1.2.0 and Interface 0.2.2, you can skip the import.
+3. Open **Sunbird → Themes → Install from URL**. For a fresh installation, paste the following address once and select **Radiation Glass**.
+
+   ```text
+   https://raw.githubusercontent.com/Arrests-Local/Radiation-Plugins/main/RadiationGlass/RadiationGlass.theme.css
+   ```
+
+For an existing single-layout installation named `Radiation-Transparent-for-Sunbird.theme.css`, the [matching theme link](https://raw.githubusercontent.com/Arrests-Local/Radiation-Plugins/main/dist/radiation-glass/Radiation-Transparent-for-Sunbird.theme.css) preserves the original filename. Keep only one copy. The two-layout package and old Photo helper require the migration first.
+
+Sunbird saves a local copy of the CSS. Interface checks the [release manifest](RadiationGlass/release.json) when Glass becomes active and every 30 minutes while Phoenix runs. It adds any missing fonts and installs published theme releases. You can turn off automatic updates or use **Check for theme updates now** in Interface settings. Local stylesheet edits pause automatic replacement. No repeated imports or scripts are needed.
+
+For an offline installation, extract the [Windows package](dist/radiation-glass/Radiation-Glass.zip) and run **Install Radiation Glass.cmd**. Its manual update and restore commands work independently of Interface.
 
 ## Add the catalog
 
@@ -30,21 +54,25 @@ RoleColorEverywhere uses gateway events and locally cached member, role and mess
 
 ## Get updates
 
-Use **Sunbird → Updater** to check for and apply published versions. **Reload All** reruns the copies already installed. A changed native library can require fresh approval. Restart Phoenix if the changes don't appear.
+Use **Sunbird → Updater** to check for and apply published **plugin** versions. Theme updates run separately through Radiation Interface. **Reload All** reruns the copies already installed. A changed native library can require fresh approval. Restart Phoenix if the changes don't appear.
 
-To roll back, disable the affected plugin and fully quit Phoenix. Restore a previous compatible build from your backup. Disabling both plugins and restarting leaves Discord's stock rendering in place.
+To roll back, disable the affected plugin and fully quit Phoenix. Restore a previous compatible build from your backup. When downgrading the window plugins, restore the matching theme and previous helpers together.
 
 ## Build and publish
 
 The source folders contain the Windows C sources, tests, build scripts, pinned binaries and local-only JavaScript bundles. Their setup instructions are for offline installations. The catalog copies under [dist](dist) use versioned GitHub URLs to fetch the matching DLL if it isn't already cached. Sunbird checks the script against the index and each DLL against its script's SHA-256.
 
-1. Bump the plugin version in `AlwaysAnimate/always-animate.js` or `RoleColorEverywhere/role-color-everywhere.js.in`. Update the corresponding README. Use the plugin's `compile.ps1` with Zig 0.15.2 and the Windows SDK for a native rebuild. For role plugin JavaScript changes, regenerate its bundle with `node build.cjs` in that folder.
-2. With Node.js 24, run `node --test RoleColorEverywhere/*.test.mjs` at the repository root. Test the native changes against each supported Phoenix build before publishing.
+1. Bump the changed plugin's source version and update its README. For RoleColorEverywhere, edit `role-color-everywhere.js.in`. Use the plugin's `compile.ps1` with Zig 0.15.2 and the Windows SDK for native rebuilds. For the two window plugins use `compile-window.ps1` and `test-window.ps1` at the repository root. For role plugin JavaScript changes, regenerate its bundle with `node build.cjs` in that folder.
+2. With Node.js 24, run `node --test window.test.mjs theme-update.test.mjs RoleColorEverywhere/*.test.mjs` at the repository root. Run `pwsh -NoProfile -File test-theme-native.ps1` for the temporary-profile update and recovery checks. Test the native changes against each supported Phoenix build before publishing.
 3. Run `node catalog.mjs` then `node catalog.mjs --check`. Review the new version directory and `external.json`. Published version directories should remain unchanged.
 4. Commit the source, versioned files and updated index together on `main`. Verify the published URLs and hashes. Sunbird checks the script's version to decide when to offer an update.
+
+## Theme releases
+
+Bump the version header in `RadiationGlass/RadiationGlass.theme.css` and update the changelog. Run `node theme.mjs`, `node theme.mjs --check`, then `pwsh -NoProfile -File package-glass.ps1` from the repository root. The package script tests a disposable install, simulated online updates and rollback before creating the download. Verify the release in Phoenix, then publish the source, manifest, versioned assets and package together. Keep released version directories immutable. The generator uses previous versions to recognize unchanged installations and writes `assets.json` for the in-plugin updater. The theme has no entry in `external.json`.
 
 ## Credits and license
 
 Inspired by [Vencord](https://github.com/Vendicated/Vencord). Built for [Sunbird](https://github.com/sunbird-tools/sunbird). See each plugin folder for implementation notes and credits. This is an independent community project.
 
-Copyright © 2026 Arrests-Local and contributors. You may use, modify and redistribute this project under the [GNU General Public License version 3 only](LICENSE).
+Copyright © 2026 Arrests-Local and contributors. Radiation code is available under the [GNU General Public License version 3 only](LICENSE). Bundled fonts and third-party contributions retain their [individual notices](RadiationGlass/README.md#credits-and-terms).
