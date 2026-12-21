@@ -49,7 +49,7 @@ const index = plugins.map(([dir, name, dll, locator]) => {
   return {
     name, version, platform:['windows-x86_64'], format:'js',
     description:original.match(/^\/\/ @description (.+)$/m)[1].trim(),
-    warning:'Runs native code inside Discord. Review this build and its supported Phoenix versions before enabling it.',
+    warning:'Native code runs inside Discord. Crashes, data loss and account restrictions are possible. Use at your own risk. GPL-3.0-only, no warranty. See LICENSE sections 15-17.',
     url:url + name + '.js', sha256:hash(js)
   };
 });

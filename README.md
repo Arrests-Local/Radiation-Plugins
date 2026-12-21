@@ -1,5 +1,10 @@
 # Radiation Plugins for Sunbird
 
+> [!WARNING]
+> **Use at your own risk.** Both plugins run native code with Discord's access to your computer and account. A bad or incompatible build can cause crashes, data loss or exposure of private information. Client modifications can put your account at risk. Review [Discord's Terms](https://discord.com/terms), back up your settings and approve only builds you trust.
+>
+> **[GNU GPL version 3 only](LICENSE) · No warranty.** The software is provided as is. Sections 15–17 of the license disclaim warranties and limit the liability of copyright holders and contributors for damages, subject to applicable law and any written commitments. Those limits may not apply in every situation.
+
 Two optional Discord Phoenix plugins for Windows x64. Each works independently with Sunbird. You can use any theme.
 
 | Plugin | Version | What changes |
@@ -9,8 +14,7 @@ Two optional Discord Phoenix plugins for Windows x64. Each works independently w
 
 Both builds support Phoenix **2.0.101652** and **2.0.101321**. The current pair was tested live on 2.0.101652 with Sunbird 0.8.6. New Phoenix builds can change the renderer. Check compatibility before updating.
 
-> [!WARNING]
-> Both plugins run native DLLs inside Discord. Only enable code you trust. An incompatible build can crash the client. RoleColorEverywhere also uses gateway events and locally cached member, role and message data. Review the source and back up your setup before installing.
+RoleColorEverywhere uses gateway events and locally cached member, role and message data. AlwaysAnimate changes animation playback. Neither plugin needs a separate login.
 
 ## Add the catalog
 
@@ -43,4 +47,4 @@ The source folders contain the Windows C sources, tests, build scripts, pinned b
 
 Inspired by [Vencord](https://github.com/Vendicated/Vencord). Built for [Sunbird](https://github.com/sunbird-tools/sunbird). See each plugin folder for implementation notes and credits. This is an independent community project.
 
-[GNU General Public License version 3 only](LICENSE). Distributed without warranty to the extent permitted by applicable law.
+Copyright © 2026 Arrests-Local and contributors. You may use, modify and redistribute this project under the [GNU General Public License version 3 only](LICENSE).

@@ -4,6 +4,8 @@
 // @platform windows-x86_64
 // @permissions gateway native
 // @enabled false
+// SPDX-License-Identifier: GPL-3.0-only
+// Native code. Use at your own risk. No warranty. See LICENSE sections 15-17.
 
 @RESOLVER@
 

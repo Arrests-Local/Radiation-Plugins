@@ -4,6 +4,7 @@
 // @platform windows-x86_64
 // @permissions native
 // @enabled false
+// Native code. Use at your own risk. No warranty. See LICENSE sections 15-17.
 
 if (phoenix.native) {
     const sha256 = "bb238a8dec4841e4ef69f2074ee220890a5d9728e6d94722905618068133faba";

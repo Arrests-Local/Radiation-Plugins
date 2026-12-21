@@ -7,9 +7,9 @@
     ],
     "format": "js",
     "description": "Play server icons and banners without hovering and synchronize matching loops in Phoenix.",
-    "warning": "Runs native code inside Discord. Review this build and its supported Phoenix versions before enabling it.",
+    "warning": "Native code runs inside Discord. Crashes, data loss and account restrictions are possible. Use at your own risk. GPL-3.0-only, no warranty. See LICENSE sections 15-17.",
     "url": "https://raw.githubusercontent.com/Arrests-Local/Radiation-Plugins/main/dist/always-animate/0.1.6/always-animate.js",
-    "sha256": "1609932fdfd5e5edd328a0a6615cf056b5210a13794c762d22b383101c101ffc"
+    "sha256": "e5b35e7b0769cf132d4c30bcebcf813911d49c8cc57b5ef7666964d731ea18c8"
   },
   {
     "name": "role-color-everywhere",
@@ -19,8 +19,8 @@
     ],
     "format": "js",
     "description": "Show role gradients in voice channels and role colors on @mentions.",
-    "warning": "Runs native code inside Discord. Review this build and its supported Phoenix versions before enabling it.",
+    "warning": "Native code runs inside Discord. Crashes, data loss and account restrictions are possible. Use at your own risk. GPL-3.0-only, no warranty. See LICENSE sections 15-17.",
     "url": "https://raw.githubusercontent.com/Arrests-Local/Radiation-Plugins/main/dist/role-color-everywhere/0.2.9/role-color-everywhere.js",
-    "sha256": "828a472f7555d23be7d00580b9e42d6925d428cafd5f5e8e4009b2f070f3893f"
+    "sha256": "641d751f523b2a04dce7048e82e208aeac9033a3da3fd7114fe5154acc5e5c7a"
   }
 ]
