@@ -1,0 +1,57 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Package already-tested plugins. No downloads or code execution from the catalog.
+import {createHash} from 'node:crypto';
+import {existsSync, mkdirSync, readFileSync, writeFileSync} from 'node:fs';
+import {fileURLToPath} from 'node:url';
+import {Script} from 'node:vm';
+import assert from 'node:assert/strict';
+process.chdir(fileURLToPath(new URL('.', import.meta.url)));
+
+const check = process.argv.includes('--check');
+const base = 'https://raw.githubusercontent.com/Arrests-Local/Radiation-Plugins/main/';
+const hash = bytes => createHash('sha256').update(bytes).digest('hex');
+const plugins = [
+  ['AlwaysAnimate', 'always-animate', 'always-animate.dll', 'localOnly'],
+  ['RoleColorEverywhere', 'role-color-everywhere', 'voice-color.dll', 'cacheOnlyUrl']
+];
+
+function output(path, data, immutable) {
+  const bytes = Buffer.from(data);
+  if (check || (immutable && existsSync(path))) {
+    assert.ok(readFileSync(path).equals(bytes), path + ' differs. Bump the version for changed builds.');
+  } else {
+    writeFileSync(path, bytes);
+  }
+}
+
+const index = plugins.map(([dir, name, dll, locator]) => {
+  const binary = readFileSync(dir + '/' + dll);
+  const sha = hash(binary);
+  const original = readFileSync(dir + '/' + name + '.js', 'utf8');
+  const version = original.match(/^\/\/ @version (\d+\.\d+\.\d+)\r?$/m)?.[1];
+  assert.ok(version, 'Missing version for ' + name);
+  assert.ok(original.includes('// @platform windows-x86_64'));
+  assert.ok(original.includes('// @enabled false'));
+  assert.ok(original.includes('"' + sha + '"'), 'DLL pin mismatch for ' + name);
+  assert.ok(readFileSync(dir + '/Stage-Native.ps1', 'utf8').includes(sha));
+  const directory = 'dist/' + name + '/' + version + '/';
+  const url = base + directory;
+  const local = 'https://' + name + '.invalid/' + dll;
+  assert.ok(original.includes(local));
+  const js = original.replace(local, url + dll)
+    .replaceAll(locator, 'libraryUrl')
+    .replace(/^[ \t]*\/\/ Sunbird requires an HTTPS locator.*\r?\n/m, '');
+  new Script(js, {filename: name + '.js'});
+  assert.ok(!js.includes('.invalid/') && js.includes('"' + url + dll + '"'));
+  if (!check) mkdirSync(directory, {recursive:true});
+  output(directory + dll, binary, true);
+  output(directory + name + '.js', js, true);
+  return {
+    name, version, platform:['windows-x86_64'], format:'js',
+    description:original.match(/^\/\/ @description (.+)$/m)[1].trim(),
+    warning:'Runs native code inside Discord. Review this build and its supported Phoenix versions before enabling it.',
+    url:url + name + '.js', sha256:hash(js)
+  };
+});
+output('external.json', JSON.stringify(index, null, 2) + '\n', false);
+console.log('Verified ' + index.map(entry => entry.name + ' ' + entry.version).join(', '));

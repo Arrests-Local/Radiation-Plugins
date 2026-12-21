@@ -1,0 +1,26 @@
+[
+  {
+    "name": "always-animate",
+    "version": "0.1.6",
+    "platform": [
+      "windows-x86_64"
+    ],
+    "format": "js",
+    "description": "Play server icons and banners without hovering and synchronize matching loops in Phoenix.",
+    "warning": "Runs native code inside Discord. Review this build and its supported Phoenix versions before enabling it.",
+    "url": "https://raw.githubusercontent.com/Arrests-Local/Radiation-Plugins/main/dist/always-animate/0.1.6/always-animate.js",
+    "sha256": "1609932fdfd5e5edd328a0a6615cf056b5210a13794c762d22b383101c101ffc"
+  },
+  {
+    "name": "role-color-everywhere",
+    "version": "0.2.9",
+    "platform": [
+      "windows-x86_64"
+    ],
+    "format": "js",
+    "description": "Show role gradients in voice channels and role colors on @mentions.",
+    "warning": "Runs native code inside Discord. Review this build and its supported Phoenix versions before enabling it.",
+    "url": "https://raw.githubusercontent.com/Arrests-Local/Radiation-Plugins/main/dist/role-color-everywhere/0.2.9/role-color-everywhere.js",
+    "sha256": "828a472f7555d23be7d00580b9e42d6925d428cafd5f5e8e4009b2f070f3893f"
+  }
+]

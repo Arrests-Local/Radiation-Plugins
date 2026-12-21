@@ -1,0 +1,8 @@
+*.obj
+*.lib
+*.pdb
+*.exp
+check.dll
+voice-color-check.dll
+node_modules/
+.DS_Store
