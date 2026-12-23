@@ -1,4 +1,4 @@
-# Radiation Glass 1.2.1
+# Radiation Glass 1.3.0
 
 A Windows 11 glass theme for Discord Phoenix with Sunbird 0.8.6 or later. It uses a single layout for text and voice chat, green controls, translucent panels and five local font weights. Radiation Interface 0.2.2 adds automatic theme updates and context-sensitive controls. Window Controls keeps the glass effect when maximized.
 
@@ -17,6 +17,10 @@ A Windows 11 glass theme for Discord Phoenix with Sunbird 0.8.6 or later. It use
    ```
 
 Keep one copy of the theme. For an existing single-layout file named `Radiation-Transparent-for-Sunbird.theme.css`, use the [matching filename](https://raw.githubusercontent.com/Arrests-Local/Radiation-Plugins/main/dist/radiation-glass/Radiation-Transparent-for-Sunbird.theme.css) if you need to import it again. Interface installs missing fonts at the first successful check. A full Phoenix restart may be needed to see new fonts and will disconnect voice.
+
+## Member list
+
+Glass replaces the Activity header with a Members heading. To show online, total and voice counts there, install [Radiation Members](https://github.com/Arrests-Local/Radiation-Plugins/tree/main/RadiationMembers) from the plugin catalog on Sunbird 0.8.7 or later. Enable it and fully restart Phoenix once after the theme and fonts finish updating. This disconnects voice. If you see boxes or decimal numbers, check that the new font files were installed before restarting.
 
 ## Future updates
 

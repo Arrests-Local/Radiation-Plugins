@@ -77,6 +77,19 @@ test("first URL import fetches missing fonts with Photo disabled, with no parame
     assert.match(s.status.themeUpdate,/Updated/);
     assert.deepEqual(s.log,[]);
 });
+test("each published Glass version upgrades with only the changed assets plus CSS",async()=>{
+    for (const [tag, digest] of Object.entries(current.previous)) {
+        const previous=current.files.map(({path})=>
+            hash(readFileSync(new URL("dist/radiation-glass/"+tag+"/"+path,import.meta.url))));
+        assert.equal(previous.at(-1),digest);
+        const s=profile({hashes:previous.join("")});
+        await s.advance();
+        const changed=current.files.map((f,i)=>f.sha256===previous[i] ? "" : data[i]);
+        assert.equal(s.writes.length,1,tag);
+        assert.equal(s.writes[0],"W0"+s.hashes+latest+changed.join("\n")+"\n",tag);
+        assert.ok(!s.paramsChanged);
+    }
+});
 test("no writes on startup for matching release, automatic check after 30 minutes",async()=>{
     const s=profile(); await s.advance();
     assert.equal(s.requests.length,1);assert.equal(s.writes.length,0);

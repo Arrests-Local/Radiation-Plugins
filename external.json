@@ -37,14 +37,26 @@
   },
   {
     "name": "role-color-everywhere",
-    "version": "0.2.9",
+    "version": "0.3.0",
     "platform": [
       "windows-x86_64"
     ],
     "format": "js",
     "description": "Show role gradients in voice channels and role colors on @mentions.",
     "warning": "Native code runs inside Discord. Crashes, data loss and account restrictions are possible. Use at your own risk. GPL-3.0-only, no warranty. See LICENSE sections 15-17.",
-    "url": "https://raw.githubusercontent.com/Arrests-Local/Radiation-Plugins/main/dist/role-color-everywhere/0.2.9/role-color-everywhere.js",
-    "sha256": "641d751f523b2a04dce7048e82e208aeac9033a3da3fd7114fe5154acc5e5c7a"
+    "url": "https://raw.githubusercontent.com/Arrests-Local/Radiation-Plugins/main/dist/role-color-everywhere/0.3.0/role-color-everywhere.js",
+    "sha256": "ba4d67df1cb0028305ffaf4c3611aa996d13c7f8da80e0d934836f316083289f"
+  },
+  {
+    "name": "radiation-members",
+    "version": "0.1.0",
+    "platform": [
+      "windows-x86_64"
+    ],
+    "format": "js",
+    "description": "Show online, total and in-voice counts in the server member list. Requires Radiation Glass 1.3.0 and Sunbird 0.8.7 or newer.",
+    "warning": "Reads Discord server counts and voice events. Requires Radiation Glass 1.3.0. Restart Phoenix after enabling to load voice counts. GPL-3.0-only, no warranty.",
+    "url": "https://raw.githubusercontent.com/Arrests-Local/Radiation-Plugins/main/dist/radiation-members/0.1.0/radiation-members.js",
+    "sha256": "6898f6900eb85b3f18e7361655602b70265b9549fea5054d089ddd9ed85b7856"
   }
 ]

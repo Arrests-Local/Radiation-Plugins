@@ -1,6 +1,6 @@
 # RoleColorEverywhere for Sunbird
 
-**0.2.9 preview · Windows x64 · Discord Phoenix 2.0.101321 and 2.0.101652**
+**0.3.0 · Windows x64 · Discord Phoenix 2.0.101321 and 2.0.101652**
 
 Show role colors on names in voice channels and on @mentions in posted server messages. Enhanced roles get a left-to-right gradient. Single-color roles keep their color. Regular message text stays unchanged.
 
@@ -9,9 +9,13 @@ Show role colors on names in voice channels and on @mentions in posted server me
 >
 > Using a modified client may put your Discord account at risk of restrictions, suspension, or a ban. Review [Discord’s Terms of Service](https://discord.com/terms) before installing.
 
-## Install
+## Install from Sunbird
 
-1. Extract the 0.2.9 preview ZIP. You need Phoenix with Sunbird already installed.
+Add the [Radiation catalog](../README.md#add-the-catalog) and install **role-color-everywhere**. Existing catalog users can apply 0.3.0 through **Sunbird → Updater**. This release groups lookups by server, retries skipped mentions and refreshes affected colors when roles change. It uses the same native library as 0.2.9.
+
+## Offline installation
+
+1. Open the extracted RoleColorEverywhere source folder. You need Phoenix with Sunbird already installed.
 2. Fully quit Phoenix before upgrading. Open PowerShell in the extracted folder containing Stage-Native.ps1 and run the command below. It verifies the included DLL and copies it into Sunbird’s native directory.
    
    ~~~powershell
@@ -28,7 +32,7 @@ Show role colors on names in voice channels and on @mentions in posted server me
 
 The plugin uses gateway events and local cached role, member and message data. The native library runs inside Phoenix and depends on its text layout. A client update can break rendering or crash Phoenix. Disable the plugin and fully restart Phoenix if that happens. If Phoenix cannot start, move role-color-everywhere.js out of the Sunbird plugins folder while Phoenix is closed.
 
-Missing or conflicting cached colors can leave tags unchanged. Tags longer than 64 code points fall back to one color. Composer behavior is unverified. Member headers, reactors and poll results are still experimental lookup code.
+Missing or conflicting cached colors can leave tags unchanged. Tags longer than 64 code points fall back to one color. The plugin currently colors voice names and posted mentions. Composer mentions, role headings, reaction lists and poll results have no supported display integration in this release.
 
 ## Development
 

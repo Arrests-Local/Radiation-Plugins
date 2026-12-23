@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Radiation Glass",
-  "version": "1.2.1",
+  "version": "1.3.0",
   "files": [
     {
       "path": "fonts/radiation-glass/OFL-Figtree.txt",
@@ -20,8 +20,8 @@
     },
     {
       "path": "fonts/radiation-glass/RadiationFit-SemiBold.ttf",
-      "size": 40144,
-      "sha256": "2030fd9ee24d92bea8cde23e77399a05db863da6e5020ba911d8174c208aff45"
+      "size": 40688,
+      "sha256": "ba4c45a2b3e82515c8f4386e13e5eb2b362fe0b919bf5f0abb4116e9524db0dd"
     },
     {
       "path": "fonts/radiation-glass/RadiationFit-Bold.ttf",
@@ -35,11 +35,12 @@
     },
     {
       "path": "RadiationGlass.theme.css",
-      "size": 26263,
-      "sha256": "1546ae289b71161eba1f3b5d35ec1aca76f4a30f97727359cf687fe1ddb4ce7f"
+      "size": 27604,
+      "sha256": "13840d46e8fbfdfc7c5e77775f110d8ab5397713ecba98ae748b4443fdb119aa"
     }
   ],
   "previous": {
-    "1.2.0": "369e0e29aebb9391e078e273972b7ca88ecf09bf751937da8788b6c0c01837bc"
+    "1.2.0": "369e0e29aebb9391e078e273972b7ca88ecf09bf751937da8788b6c0c01837bc",
+    "1.2.1": "1546ae289b71161eba1f3b5d35ec1aca76f4a30f97727359cf687fe1ddb4ce7f"
   }
 }

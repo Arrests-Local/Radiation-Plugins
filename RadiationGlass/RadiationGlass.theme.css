@@ -2,7 +2,7 @@
  * @name Radiation Glass
  * @description Spaced, frosted Radiation Glass panels with custom fonts and green controls. Requires Mica For Everyone (Acrylic) and Shader Background.
  * @author Radiation Glass contributors, refact0r, Coolkie
- * @version 1.2.1
+ * @version 1.3.0
  * @source https://github.com/Arrests-Local/Radiation-Plugins/tree/main/RadiationGlass
  * @mode dark
  * @backdrop blur
@@ -19,6 +19,9 @@
  * @param radiation_inbox select 21px|-200px Interface - Inbox
  * @param radiation_left select 48px|14px Interface - left spacing
  * @param radiation_right select 202px|162px Interface - right spacing
+ * @param radiation_online number -2 -2..1000000000 Members - online
+ * @param radiation_total number -2 -2..1000000000 Members - total
+ * @param radiation_voice number -2 -2..1000000000 Members - in voice
  */
 
 /*
@@ -906,4 +909,41 @@
 #conjure-reaction-tooltip-card-* #emoji-details-toggle {
     background: var(--radiation-hover);
     border-radius: 8px;
+}
+
+/* Radiation Members. E060-E064 are the dot, ring, mic, space and number
+   terminator. With no plugin the -2 defaults form a single Members heading. */
+/* Only the recent-activity row has this ancestry. Guild tags live under
+   the member reveal container. Leave the virtual list's row height intact. */
+#member-list #\{\} > #el > div:not([id]) > #el > div,
+#member-list #\{\} > #el > div:not([id]) > #el > node,
+#member-list #\{\} > #el > div:not([id]) > #el > svg {
+    display: none;
+    height: 0;
+    width: 0;
+}
+
+#member-list #\{\} > #el > div:not([id]) > #el {
+    height: 42px;
+    gap: 0;
+    align-items: center;
+    justify-content: center;
+}
+
+#member-list #\{\} > #el > #el::before,
+#member-list #\{\} > #el > #el::after {
+    font-family: "FitMani";
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 20px;
+}
+
+#member-list #\{\} > #el > #el::before {
+    content: "var(--param-radiation_online, -2.0)";
+    color: #49b394;
+}
+
+#member-list #\{\} > #el > #el::after {
+    content: "var(--param-radiation_total, -2.0)var(--param-radiation_voice, -2.0)";
+    color: var(--radiation-text);
 }

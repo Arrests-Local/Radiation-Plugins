@@ -44,26 +44,69 @@ export async function mentionForeground(stores, guildId, token) {
     return palette ? 0xff000000 + palette.primary : null;
 }
 
-// Only Discord's parsed user/role references, never the message author or body.
-export async function messageTags(stores, ids) {
-    const keys = ids.filter(id=>typeof id==="string" && /^[1-9][0-9]{0,19}$/.test(id)).slice(0,32).map(id=>id.padStart(20,"0"));
-    if(!keys.length) return [];
-    const rows = await stores.sql(
-        "SELECT coalesce(json_extract(CAST(m.v AS TEXT),'$.guild_id'),json_extract(CAST(c.v AS TEXT),'$.guild_id')) guild, json_extract(CAST(m.v AS TEXT),'$.mentions') users, json_extract(CAST(m.v AS TEXT),'$.mention_roles') roles FROM messages m LEFT JOIN channels c ON substr(c.k,22)=substr(m.k,1,20) WHERE substr(m.k,22) IN ("+keys.map(()=>"?").join(",")+") AND instr(CAST(m.v AS TEXT),'<@')>0",...keys);
-    const found = new Map();
-    for(const row of rows){
-        if(!row.guild)continue;
-        for(const [kind,list] of [["",JSON.parse(row.users||"[]")],["&",JSON.parse(row.roles||"[]")]]){
-            for(const item of list||[]){
-                const id=kind?item:item.id;
-                if(typeof id!=="string" || !/^[1-9][0-9]{0,19}$/.test(id))continue;
-                const key=id+":"+row.guild;
-                if(found.has(key))continue;
-                const color=await resolveSurfaceColor(stores,kind?"roleMention":"userMention",row.guild,id);
-                found.set(key,[key,color?.primary??0,(color?.secondary??-1)+1,(color?.tertiary??-1)+1].join(":"));
-                if(found.size>=64)return [...found.values()];
-            }
+const validId = id => typeof id === "string" && /^[1-9][0-9]{0,19}$/.test(id);
+
+// Use the primary key in a known channel. Older shells may only give us message IDs.
+export async function messageTags(stores, ids, affected = new Set(), channel, missing = new Set()) {
+    const scoped = validId(channel);
+    const prefix = scoped ? channel.padStart(20,"0") + ":" : "";
+    const keys = [...new Set(ids.filter(validId))].map(id => prefix + id.padStart(20,"0"));
+    const groups = new Map();
+    for (let i = 0; i < keys.length; i += 32) {
+        const chunk = keys.slice(i, i+32);
+        const rows = await stores.sql(`
+            SELECT substr(m.k,22) AS mid,
+                coalesce(json_extract(CAST(m.v AS TEXT),'$.guild_id'),
+                         json_extract(CAST(c.v AS TEXT),'$.guild_id')) guild,
+                instr(json_extract(CAST(m.v AS TEXT),'$.content'),'<@') has_tag,
+                json_extract(CAST(m.v AS TEXT),'$.mentions') users,
+                json_extract(CAST(m.v AS TEXT),'$.mention_roles') roles
+            FROM messages m LEFT JOIN channels c ON substr(c.k,22)=substr(m.k,1,20)
+            WHERE ${scoped ? "m.k" : "substr(m.k,22)"} IN (${chunk.map(()=>"?").join(",")})`,
+            ...chunk);
+        const found = new Set(rows.map(row => row.mid));
+        for (const key of chunk) {
+            const mid = key.slice(-20);
+            if (!found.has(mid)) missing.add(mid.replace(/^0+/,""));
+        }
+        collectTargets(rows, groups, affected);
+    }
+    const tags = [];
+    for (const [guildId, targets] of groups) {
+        const key = guildId.padStart(20,"0");
+        const [row] = await stores.sql(
+            "SELECT json_extract(CAST(v AS TEXT),'$.roles') roles, coalesce(json_extract(CAST(v AS TEXT),'$.properties.features'),json_extract(CAST(v AS TEXT),'$.features')) features FROM guilds WHERE k = ?", key);
+        const guild = {id:guildId, roles:JSON.parse(row?.roles ?? "[]"), features:JSON.parse(row?.features ?? "[]")};
+        const members = new Map();
+        const users = [...targets].filter(([,role]) => !role).map(([id]) => key + ":" + id.padStart(20,"0"));
+        for (let i=0; i<users.length; i+=64) {
+            const chunk = users.slice(i,i+64);
+            const records = await stores.sql("SELECT substr(k,22) uid, json_extract(CAST(v AS TEXT),'$.roles') roles FROM members WHERE k IN (" + chunk.map(()=>"?").join(",") + ")", ...chunk);
+            for (const member of records) members.set(member.uid.replace(/^0+/,""), JSON.parse(member.roles ?? "[]"));
+        }
+        for (const [id, role] of targets) {
+            const color = resolveVoiceUserColor(guild,{roles:role ? [id] : members.get(id)});
+            tags.push([id,guildId,color?.primary??0,(color?.secondary??-1)+1,(color?.tertiary??-1)+1].join(":"));
         }
     }
-    return [...found.values()];
+    return tags;
+}
+
+// Only Discord's parsed user/role references, never the message author or body.
+function collectTargets(rows, groups, affected) {
+    for (const row of rows) {
+        if (!row.has_tag || !validId(row.guild)) continue;
+        const targets = groups.get(row.guild) ?? new Map();
+        for (const [role, raw] of [[false,row.users],[true,row.roles]]) {
+            const list = JSON.parse(raw || "[]");
+            if (!Array.isArray(list)) continue;
+            for (const item of list) {
+                const id = role ? item : item?.id;
+                if (!validId(id)) continue;
+                targets.set(id,role);
+                affected.add(row.mid.replace(/^0+/, ""));
+            }
+        }
+        if (targets.size) groups.set(row.guild,targets);
+    }
 }

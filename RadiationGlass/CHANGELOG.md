@@ -1,5 +1,11 @@
 # Radiation Glass releases
 
+## 1.3.0
+
+- The server member list uses the Activity header's space for a centered Members heading or, with Radiation Members enabled, online, total and voice counts.
+- The SemiBold font includes the three icons and count formatting. Fully quit and reopen Phoenix after updating to load the new font and voice roster. Existing text glyphs and spacing are unchanged.
+- Install the optional **radiation-members** plugin once from the Radiation catalog using Sunbird 0.8.7 or later.
+
 ## 1.2.1
 
 - The Friends toolbar and “Find or start a conversation” now use the same translucent glass as the rest of the view.

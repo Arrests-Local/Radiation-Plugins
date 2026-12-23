@@ -55,5 +55,25 @@ const index = plugins.map(([dir, name, dll, locator]) => {
     url:url + name + '.js', sha256:hash(js)
   };
 });
+// Radiation Members is JavaScript-only. It has no DLL or external network permission.
+{
+  const name = 'radiation-members';
+  const js = readFileSync('RadiationMembers/' + name + '.js', 'utf8');
+  const version = js.match(/^\/\/ @version (\d+\.\d+\.\d+)\r?$/m)?.[1];
+  assert.ok(version && js.includes('// @enabled false'));
+  assert.match(js,/^\/\/ @permissions gateway discord-read\r?$/m);
+  assert.ok(!js.includes('phoenix.native') && !js.includes('phoenix.fetch'));
+  new Script(js, {filename:name + '.js'});
+  const dir = 'dist/' + name + '/' + version + '/';
+  const path = dir + name + '.js';
+  if (!check) mkdirSync(dir,{recursive:true});
+  output(path,js,true);
+  index.push({
+    name, version, platform:['windows-x86_64'], format:'js',
+    description:js.match(/^\/\/ @description (.+)$/m)[1].trim(),
+    warning:"Reads Discord server counts and voice events. Requires Radiation Glass 1.3.0. Restart Phoenix after enabling to load voice counts. GPL-3.0-only, no warranty.",
+    url:base+path, sha256:hash(js)
+  });
+}
 output('external.json', JSON.stringify(index, null, 2) + '\n', false);
 console.log('Verified ' + index.map(entry => entry.name + ' ' + entry.version).join(', '));
