@@ -262,45 +262,53 @@ static FrameChoice *choose_frame(FrameChoice *out, size_t index, uint64_t start_
     return original(out, index, start_seconds, start_nanos, target_seconds, target_nanos, count, decoded);
 }
 
-typedef enum { BUILD_100825, BUILD_101321, BUILD_101652, BUILD_COUNT } PhoenixBuild;
+typedef enum { BUILD_100825, BUILD_101321, BUILD_101652, BUILD_102170, BUILD_COUNT } PhoenixBuild;
 
 static const struct {
     uint32_t rva[BUILD_COUNT];
     const char *entry;
     const char *updated_entry;
     const char *entry_101652;
+    const char *entry_102170;
     void *detour;
     _Atomic(void *) *original;
 } pictures[] = {
-    {{0x0ca94117, 0x0c855b61, 0x0dd5b273},
+    {{0x0ca94117, 0x0c855b61, 0x0dd5b273, 0x0f3e6aa7},
      "\x55\x41\x57\x41\x56\x41\x55\x41\x54\x56\x57\x53\x48\x81\xec\xa8\x00\x00\x00\x48\x8d\xac\x24\x80",
      NULL, NULL,
+     NULL,
      (void *)avatar, &avatar_original},
-    {{0x0ca942bc, 0x0c855d06, 0x0dd5b418},
+    {{0x0ca942bc, 0x0c855d06, 0x0dd5b418, 0x0f3e6c4c},
      "\x55\x41\x57\x41\x56\x56\x57\x53\x48\x81\xec\xc8\x00\x00\x00\x48\x8d\xac\x24\x80\x00\x00\x00\x48",
      NULL, NULL,
+     NULL,
      (void *)user_banner, &user_banner_original},
-    {{0x0ca9445b, 0x0c855ea5, 0x0dd5b5b7},
+    {{0x0ca9445b, 0x0c855ea5, 0x0dd5b5b7, 0x0f3e6deb},
      "\x55\x41\x57\x41\x56\x41\x55\x41\x54\x56\x57\x53\x48\x81\xec\xc8\x00\x00\x00\x48\x8d\xac\x24\x80",
      NULL, NULL,
+     NULL,
      (void *)group_icon, &group_icon_original},
-    {{0x0972d390, 0x097c4760, 0x0a32d7b0},
+    {{0x0972d390, 0x097c4760, 0x0a32d7b0, 0x0b289650},
      "\x55\x53\x48\x83\xec\x38\x48\x8d\x6c\x24\x30\x48\xc7\x45\x00\xfe\xff\xff\xff\x88\xd3\x48\x89\x4d",
      NULL, NULL,
+     NULL,
      (void *)image_playback, &image_playback_original},
-    {{0x097d4450, 0x095bc1b0, 0x0a1341c0},
+    {{0x097d4450, 0x095bc1b0, 0x0a1341c0, 0x0b72f980},
      "\x48\x83\xec\x28\x49\x89\xc9\x8b\x8a\xa0\x36\x00\x00\x8b\x92\xa4\x36\x00\x00\xe8\xe8\x3c\xec\xff",
      "\x48\x83\xec\x28\x49\x89\xc9\x8b\x8a\x80\x37\x00\x00\x8b\x92\x84\x37\x00\x00\xe8\xe8\x2c\xed\xff",
      "\x48\x83\xec\x28\x49\x89\xc9\x8b\x8a\x80\x37\x00\x00\x8b\x92\x84\x37\x00\x00\xe8\xc8\xfe\xec\xff",
+     "\x48\x83\xec\x28\x49\x89\xc9\x8b\x8a\x58\x39\x00\x00\x8b\x92\x5c\x39\x00\x00\xe8\xf8\x81\xeb\xff",
      (void *)rail_animation_source, &rail_animation_source_original},
-    {{0x0cd983d8, 0x0ad23fed, 0x0b200a55},
+    {{0x0cd983d8, 0x0ad23fed, 0x0b200a55, 0x0d2d1b9f},
      "\x55\x41\x57\x41\x56\x41\x55\x41\x54\x56\x57\x53\x48\x81\xec\x68\x06\x00\x00\x48\x8d\xac\x24\x80",
      "\x55\x41\x57\x41\x56\x41\x55\x41\x54\x56\x57\x53\x48\x81\xec\x58\x06\x00\x00\x48\x8d\xac\x24\x80",
      "\x55\x41\x57\x41\x56\x41\x55\x41\x54\x56\x57\x53\x48\x81\xec\xc8\x06\x00\x00\x48\x8d\xac\x24\x80",
+     "\x55\x41\x57\x41\x56\x41\x55\x41\x54\x56\x57\x53\x48\x81\xec\xd8\x06\x00\x00\x48\x8d\xac\x24\x80",
      (void *)draw_animation, &draw_animation_original},
-    {{0x0cd4846e, 0x0acd2b2a, 0x0b19ecf2},
+    {{0x0cd4846e, 0x0acd2b2a, 0x0b19ecf2, 0x0d26f77b},
      "\x41\x57\x41\x56\x41\x55\x41\x54\x56\x57\x55\x53\x48\x83\xec\x68\x44\x89\xcd\x4d\x89\xc7\x48\x89",
      NULL, NULL,
+     NULL,
      (void *)choose_frame, &choose_frame_original},
 };
 
@@ -315,19 +323,24 @@ static const struct {
 } animation_calls[] = {
     {{{0x040dc837, {0xe8, 0x54, 0x0b, 0x65, 0x05}},
       {0x0403128f, {0xe8, 0xcc, 0x34, 0x79, 0x05}},
-      {0x045557c8, {0xe8, 0xe3, 0x7f, 0xdd, 0x05}}}, &server_banner_playback_return},
+      {0x045557c8, {0xe8, 0xe3, 0x7f, 0xdd, 0x05}},
+      {0x03c6d01b, {0xe8, 0x30, 0xc6, 0x61, 0x07}}}, &server_banner_playback_return},
     {{{0x02bfa684, {0xe8, 0x07, 0x2d, 0xb3, 0x06}},
       {0x02a640b3, {0xe8, 0xa8, 0x06, 0xd6, 0x06}},
-      {0x02ddcaa4, {0xe8, 0x07, 0x0d, 0x55, 0x07}}}, &server_icon_playback_return},
+      {0x02ddcaa4, {0xe8, 0x07, 0x0d, 0x55, 0x07}},
+      {0x026b0e9e, {0xe8, 0xad, 0x87, 0xbd, 0x08}}}, &server_icon_playback_return},
     {{{0x02bfa478, {0xe8, 0xd3, 0x9f, 0xbd, 0x06}},
       {0x02a63ea7, {0xe8, 0x04, 0x83, 0xb5, 0x06}},
-      {0x02ddc88e, {0xe8, 0x2d, 0x79, 0x35, 0x07}}}, &server_icon_source_return},
+      {0x02ddc88e, {0xe8, 0x2d, 0x79, 0x35, 0x07}},
+      {0x026b0c9a, {0xe8, 0xe1, 0xec, 0x07, 0x09}}}, &server_icon_source_return},
     {{{0x0cd62991, {0xe8, 0x42, 0x5a, 0x03, 0x00}},
       {0x0acefcf5, {0xe8, 0xf3, 0x42, 0x03, 0x00}},
-      {0x0b1c10cb, {0xe8, 0x85, 0xf9, 0x03, 0x00}}}, &server_animation_draw_return},
+      {0x0b1c10cb, {0xe8, 0x85, 0xf9, 0x03, 0x00}},
+      {0x0d28f771, {0xe8, 0x29, 0x24, 0x04, 0x00}}}, &server_animation_draw_return},
     {{{0x0cd98ade, {0xe8, 0x8b, 0xf9, 0xfa, 0xff}},
       {0x0ad24701, {0xe8, 0x24, 0xe4, 0xfa, 0xff}},
-      {0x0b201464, {0xe8, 0x89, 0xd8, 0xf9, 0xff}}}, &decoded_frame_return},
+      {0x0b201464, {0xe8, 0x89, 0xd8, 0xf9, 0xff}},
+      {0x0d2d2575, {0xe8, 0x01, 0xd2, 0xf9, 0xff}}}, &decoded_frame_return},
 };
 
 static const struct {
@@ -340,6 +353,8 @@ static const struct {
         "\x56\x57\x48\x83\xec\x28\x48\x89\xd7\x48\x89\xce\x48\x89\xd1\xe8\x08\x59\xc8\x00\x48\x85\xc0\x74"},
     [BUILD_101652] = {0x72ee2e38, 0x1fe42000, 0x1fe3e97c, 0x0b1fbf63,
         "\x56\x57\x48\x83\xec\x28\x48\x89\xd7\x48\x89\xce\x48\x89\xd1\xe8\xf0\x9b\x7f\x01\x48\x85\xc0\x74"},
+    [BUILD_102170] = {0xcd130163, 0x21f0d000, 0x21f0b8cc, 0x0d2cc830,
+        "\x56\x57\x48\x83\xec\x28\x48\x89\xd7\x48\x89\xce\x48\x89\xd1\xe8\x34\x7c\x7a\x01\x48\x85\xc0\x74"},
 };
 
 static PhoenixBuild supported_build(Bytes image) {
@@ -364,7 +379,7 @@ static int init_for_image(const SunbirdApi *api, Bytes image) {
     if (!api || api->version != 1) return 1;
 
     static const char unsupported[] =
-        "AlwaysAnimate supports Discord Phoenix 2.0.100825, 2.0.101321 and 2.0.101652 on Windows x64.";
+        "AlwaysAnimate supports Discord Phoenix 2.0.100825, 2.0.101321, 2.0.101652 and 2.0.102170 on Windows x64.";
     const PhoenixBuild build = supported_build(image);
     if (build == BUILD_COUNT) {
         api->log(api->context, 0, unsupported, sizeof(unsupported) - 1);
@@ -393,8 +408,9 @@ static int init_for_image(const SunbirdApi *api, Bytes image) {
     clock_api = *api;
     for (size_t i = 0; i < sizeof(pictures) / sizeof(*pictures); i++) {
         const char *entry = pictures[i].entry;
-        if (build >= BUILD_101321 && pictures[i].updated_entry) entry = pictures[i].updated_entry;
+        if ((build == BUILD_101321 || build == BUILD_101652) && pictures[i].updated_entry) entry = pictures[i].updated_entry;
         if (build == BUILD_101652 && pictures[i].entry_101652) entry = pictures[i].entry_101652;
+        if (build == BUILD_102170 && pictures[i].entry_102170) entry = pictures[i].entry_102170;
         if (memcmp(image + pictures[i].rva[build], entry, 24)) {
             static const char message[] = "An image builder changed. AlwaysAnimate applied no hooks.";
             api->log(api->context, 0, message, sizeof(message) - 1);

@@ -1,0 +1,12 @@
+[package]
+name = "role-color-everywhere"
+version = "0.4.0"
+edition = "2024"
+license = "GPL-3.0-only"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+sunbird-sdk = { git = "https://github.com/sunbird-tools/sunbird", rev = "b0b1c56af6d7c29420aead0377376f0e408c689f" }

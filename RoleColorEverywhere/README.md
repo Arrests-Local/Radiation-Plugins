@@ -1,56 +1,45 @@
-# RoleColorEverywhere for Sunbird
+# Radiation RoleColorEverywhere
 
-**0.3.0 · Windows x64 · Discord Phoenix 2.0.101321 and 2.0.101652**
+**0.4.0 · Windows x64 · Sunbird 0.9.0 (build 2026.12.31.0135) or later**
 
-Show role colors on names in voice channels and on @mentions in posted server messages. Enhanced roles get a left-to-right gradient. Single-color roles keep their color. Regular message text stays unchanged.
+Radiation asks Sunbird to apply role colors to voice names and @mentions. Regular message text keeps its normal color. Under **Sunbird → Plugins → role-color-everywhere**, you can also turn on colors for member list headings, reaction lists and poll voters. Those three settings start off.
 
 > [!WARNING]
-> **Install and use at your own risk.** This community plugin runs native code inside Phoenix. Phoenix or Sunbird updates can break compatibility, cause crashes, or lead to data loss. Back up your settings first and only approve builds you trust.
->
-> Using a modified client may put your Discord account at risk of restrictions, suspension, or a ban. Review [Discord’s Terms of Service](https://discord.com/terms) before installing.
+> This community plugin modifies how Discord looks. Updates can break compatibility. Client modifications can put your account at risk. Back up your settings, review [Discord's Terms](https://discord.com/terms) and install only builds you trust. Use at your own risk.
 
-## Install from Sunbird
+## Install or update
 
-Add the [Radiation catalog](../README.md#add-the-catalog) and install **role-color-everywhere**. Existing catalog users can apply 0.3.0 through **Sunbird → Updater**. This release groups lookups by server, retries skipped mentions and refreshes affected colors when roles change. It uses the same native library as 0.2.9.
+1. Update Sunbird. If you're new to Radiation, [add its catalog](../README.md#add-the-catalog). Choose **role-color-everywhere** from **Arrests-Local/Radiation-Plugins**. The description starts with “Radiation RoleColorEverywhere”. Sunbird also lists another plugin under the same name.
+2. Already using Radiation 0.3.0 from this catalog? Use **Sunbird → Updater**. The plugin name and the two original switch keys stay the same. The update replaces the old JavaScript plugin with a WebAssembly component. This version needs no separate DLL or native approval.
+3. Check that the plugin is enabled. When upgrading from the old native version, fully quit and relaunch Phoenix once to unload the previous library. This disconnects voice.
+4. Open a server with colored roles. Look for colored voice names and a colored @mention surrounded by ordinary text. You can turn either feature off independently.
 
-## Offline installation
+For an offline install, fully quit Phoenix. Back up any previous `role-color-everywhere.js` or `role-color-everywhere.wasm` outside Sunbird's plugins directory. Place only the [new component](role-color-everywhere.wasm) there and enable it under Plugins after launching Phoenix. Use the catalog for future updates.
 
-1. Open the extracted RoleColorEverywhere source folder. You need Phoenix with Sunbird already installed.
-2. Fully quit Phoenix before upgrading. Open PowerShell in the extracted folder containing Stage-Native.ps1 and run the command below. It verifies the included DLL and copies it into Sunbird’s native directory.
-   
-   ~~~powershell
-   .\Stage-Native.ps1
-   ~~~
+## What changed
 
-   For a custom installation, pass -SunbirdHome with the directory containing the plugins folder. If scripts are restricted, manually verify the SHA-256 below and copy voice-color.dll to the native folder using the lowercase hash as its filename followed by .dll.
-3. Start Phoenix. In **Settings → Sunbird**, import **role-color-everywhere.js** and enable it. Only approve **Allow Native Code** if you trust the build. Switch channels once to refresh messages that were already open.
+Sunbird handles role lookup, drawing and refreshing through its [role-color support](https://github.com/sunbird-tools/sunbird/tree/v0.9.0/crates/runtime-desktop/src/role_colors). The plugin registers five switches. It asks for no gateway, message, database, network or native permissions. Exact colors and gradients depend on Sunbird, the member's roles and available server data.
 
-**Native DLL SHA-256**  
-`9991ded263d20a7ced3287580233741f86ad30c76f36c3acee20fec74a00d8e8`
-
-## Compatibility and privacy
-
-The plugin uses gateway events and local cached role, member and message data. The native library runs inside Phoenix and depends on its text layout. A client update can break rendering or crash Phoenix. Disable the plugin and fully restart Phoenix if that happens. If Phoenix cannot start, move role-color-everywhere.js out of the Sunbird plugins folder while Phoenix is closed.
-
-Missing or conflicting cached colors can leave tags unchanged. Tags longer than 64 code points fall back to one color. The plugin currently colors voice names and posted mentions. Composer mentions, role headings, reaction lists and poll results have no supported display integration in this release.
+The [legacy sources](legacy) preserve the 0.3.0 native implementation for older builds. Keep only one version enabled.
 
 ## Development
 
-Use Node.js 22+, the official Zig 0.15.2 Windows x64 distribution and the Windows SDK. Run from the repository root in a disposable checkout. Compiling replaces the DLL, generated plugin and staging hash.
+The [switch definitions](role-color-everywhere/src/lib.rs) and [Cargo lockfile](Cargo.lock) use the Sunbird v0.9.0 SDK pinned to commit `b0b1c56af6d7c29420aead0377376f0e408c689f`. For a release, update the version in the plugin attribute, package manifest, lockfile and test together. Build from this directory using rustup with the included toolchain and Binaryen 134.a. Put `wasm-opt` on PATH or set `WASM_OPT` to its executable. The following commands use a separate SDK checkout next to the Radiation repository.
 
-~~~powershell
-.\compile.ps1 -Zig C:\zig\zig.exe
-node --test *.test.mjs
-~~~
+```powershell
+git clone --depth 1 --branch v0.9.0 https://github.com/sunbird-tools/sunbird.git ../../sunbird-sdk
+git -C ../../sunbird-sdk rev-parse HEAD
+Push-Location ../../sunbird-sdk
+cargo +nightly-2026-11-20-x86_64-pc-windows-gnu build --locked -p plugin-pack
+Pop-Location
+../../sunbird-sdk/target/debug/plugin-pack.exe ./role-color-everywhere --out .
+node --test settings.test.mjs
+```
 
-Use -Kernel32 to specify an alternate SDK path to the x64 kernel32.lib. For JavaScript-only changes edit the template or modules and run node build.cjs. The published hash above applies only to the bundled build.
+Use a Windows GNU host toolchain for those commands. The test runs the packaged settings module against a small in-memory host. It checks the actual imports, five setting keys, corresponding Sunbird features and initial values.
 
-Inspired by [Vencord’s RoleColorEverywhere](https://github.com/Vendicated/Vencord/tree/main/src/plugins/roleColorEverywhere). This is an independent community plugin for Sunbird.
+## Credits and license
 
-## License and liability
+Inspired by [Vencord's RoleColorEverywhere](https://github.com/Vendicated/Vencord/tree/main/src/plugins/roleColorEverywhere). This independent Radiation plugin uses the [Sunbird SDK](https://github.com/sunbird-tools/sunbird/tree/v0.9.0/crates/sdk).
 
-Copyright © 2026 Arrests-Local and RoleColorEverywhere contributors.
-
-RoleColorEverywhere for Sunbird is licensed under the [GNU General Public License, version 3 only](LICENSE) (`GPL-3.0-only`). You may use, modify, and redistribute it under those terms.
-
-The plugin is provided **as is, without warranty**, to the extent permitted by applicable law. Sections 15–17 of the [license](LICENSE) explain the warranty disclaimer, limits on liability for damages, and how local law affects those limits.
+Copyright © 2026 Arrests-Local and contributors. [GNU GPL version 3 only](LICENSE). Provided as is, without warranty. See sections 15–17 for warranty and liability terms. [Third-party notices](THIRD-PARTY.txt).

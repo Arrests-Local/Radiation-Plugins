@@ -1,7 +1,7 @@
 param([string]$SunbirdHome = (Join-Path $env:LOCALAPPDATA 'DiscordPhoenix/sunbird'))
 
 $ErrorActionPreference = 'Stop'
-$sha256 = 'bb238a8dec4841e4ef69f2074ee220890a5d9728e6d94722905618068133faba'
+$sha256 = 'ecc832c10f09f98c600ad0cd89c0ae47b6247a48fec7fb383cde33019532e767'
 $dll = Join-Path $PSScriptRoot 'always-animate.dll'
 if ((Get-FileHash -LiteralPath $dll -Algorithm SHA256).Hash -ne $sha256) {
     throw 'The DLL does not match the library pinned by the plugin.'

@@ -5,6 +5,7 @@ import {existsSync, mkdirSync, readFileSync, writeFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {Script} from 'node:vm';
 import assert from 'node:assert/strict';
+import {inspectComponent} from './RoleColorEverywhere/component.mjs';
 process.chdir(fileURLToPath(new URL('.', import.meta.url)));
 
 const check = process.argv.includes('--check');
@@ -13,8 +14,7 @@ const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 const plugins = [
   ['AlwaysAnimate', 'always-animate', 'always-animate.dll', 'localOnly'],
   ['RadiationWindowControls', 'radiation-window-controls', 'radiation-window-controls.dll', 'localOnly'],
-  ['RadiationInterface', 'radiation-interface', 'radiation-interface.dll', 'localOnly'],
-  ['RoleColorEverywhere', 'role-color-everywhere', 'voice-color.dll', 'cacheOnlyUrl']
+  ['RadiationInterface', 'radiation-interface', 'radiation-interface.dll', 'localOnly']
 ];
 
 function output(path, data, immutable) {
@@ -55,6 +55,28 @@ const index = plugins.map(([dir, name, dll, locator]) => {
     url:url + name + '.js', sha256:hash(js)
   };
 });
+// Keep the catalog name stable across the JS-to-WASM migration so updates
+// replace the previous plugin and preserve its existing switch values.
+{
+  const name = 'role-color-everywhere';
+  const bytes = readFileSync('RoleColorEverywhere/' + name + '.wasm');
+  const {manifest} = inspectComponent(bytes);
+  const {version, description, platform} = manifest;
+  assert.match(version, /^\d+\.\d+\.\d+$/);
+  assert.ok(description.startsWith('Radiation RoleColorEverywhere'));
+  assert.equal(manifest.enabled, false);
+  assert.deepEqual(platform, ['windows-x86_64']);
+  assert.equal(manifest['min-sunbird'], '2026.12.31.0135');
+  const dir = 'dist/' + name + '/' + version + '/';
+  const path = dir + name + '.wasm';
+  if (!check) mkdirSync(dir, {recursive:true});
+  output(path, bytes, true);
+  index.push({
+    name, version, platform, format:'wasm', description,
+    warning:"Requires Sunbird 0.9.0 (build 2026.12.31.0135) or newer. Replaces Radiation's older JS and DLL plugin. Restart Phoenix after upgrading from 0.3.0. GPL-3.0-only, no warranty.",
+    url:base + path, sha256:hash(bytes)
+  });
+}
 // Radiation Members is JavaScript-only. It has no DLL or external network permission.
 {
   const name = 'radiation-members';

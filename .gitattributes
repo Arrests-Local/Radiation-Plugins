@@ -1,5 +1,6 @@
 # Keep published checksums identical on Windows and on GitHub.
 * -text
 *.dll binary
+*.wasm binary
 *.ttf binary
 *.zip binary

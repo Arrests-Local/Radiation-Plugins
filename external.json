@@ -1,15 +1,15 @@
 [
   {
     "name": "always-animate",
-    "version": "0.1.6",
+    "version": "0.1.7",
     "platform": [
       "windows-x86_64"
     ],
     "format": "js",
     "description": "Play server icons and banners without hovering and synchronize matching loops in Phoenix.",
     "warning": "Native code runs inside Discord. Crashes, data loss and account restrictions are possible. Use at your own risk. GPL-3.0-only, no warranty. See LICENSE sections 15-17.",
-    "url": "https://raw.githubusercontent.com/Arrests-Local/Radiation-Plugins/main/dist/always-animate/0.1.6/always-animate.js",
-    "sha256": "e5b35e7b0769cf132d4c30bcebcf813911d49c8cc57b5ef7666964d731ea18c8"
+    "url": "https://raw.githubusercontent.com/Arrests-Local/Radiation-Plugins/main/dist/always-animate/0.1.7/always-animate.js",
+    "sha256": "198a340eafcaba91462e2613ef8b3e018d1404368430a0d808735ab6242119f0"
   },
   {
     "name": "radiation-window-controls",
@@ -37,15 +37,15 @@
   },
   {
     "name": "role-color-everywhere",
-    "version": "0.3.0",
+    "version": "0.4.0",
     "platform": [
       "windows-x86_64"
     ],
-    "format": "js",
-    "description": "Show role gradients in voice channels and role colors on @mentions.",
-    "warning": "Native code runs inside Discord. Crashes, data loss and account restrictions are possible. Use at your own risk. GPL-3.0-only, no warranty. See LICENSE sections 15-17.",
-    "url": "https://raw.githubusercontent.com/Arrests-Local/Radiation-Plugins/main/dist/role-color-everywhere/0.3.0/role-color-everywhere.js",
-    "sha256": "ba4d67df1cb0028305ffaf4c3611aa996d13c7f8da80e0d934836f316083289f"
+    "format": "wasm",
+    "description": "Radiation RoleColorEverywhere adds role colors to voice names and @mentions, with optional colors for headings, reactions and polls.",
+    "warning": "Requires Sunbird 0.9.0 (build 2026.12.31.0135) or newer. Replaces Radiation's older JS and DLL plugin. Restart Phoenix after upgrading from 0.3.0. GPL-3.0-only, no warranty.",
+    "url": "https://raw.githubusercontent.com/Arrests-Local/Radiation-Plugins/main/dist/role-color-everywhere/0.4.0/role-color-everywhere.wasm",
+    "sha256": "1b88f39d84df3bfe2b919bb03fbff74db1af0b3259d5f33adb041b96d2d5b22a"
   },
   {
     "name": "radiation-members",

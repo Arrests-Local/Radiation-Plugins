@@ -5,6 +5,7 @@
 check.dll
 voice-color-check.dll
 node_modules/
+/RoleColorEverywhere/target/
 .DS_Store
 window-check.exe
 # Unreleased local test builds

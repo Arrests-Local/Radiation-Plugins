@@ -1,7 +1,7 @@
 # Radiation Plugins for Sunbird
 
 > [!WARNING]
-> **Use at your own risk.** Four plugins run native code with Discord's access to your computer and account. Radiation Members uses JavaScript and reads server counts and voice events. A bad or incompatible build can cause crashes, data loss or exposure of private information. Client modifications can put your account at risk. Review [Discord's Terms](https://discord.com/terms), back up your settings and approve only builds you trust.
+> **Use at your own risk.** AlwaysAnimate, Radiation Window Controls and Radiation Interface run native code with Discord's access to your computer and account. RoleColorEverywhere 0.4.0 uses Sunbird's built-in role colors through WebAssembly. Radiation Members uses JavaScript and reads server counts and voice events. A bad or incompatible build can cause crashes, data loss or exposure of private information. Client modifications can put your account at risk. Review [Discord's Terms](https://discord.com/terms), back up your settings and approve only builds you trust.
 >
 > **[GNU GPL version 3 only](LICENSE) · No warranty.** The software is provided as is. Sections 15–17 of the license disclaim warranties and limit the liability of copyright holders and contributors for damages, subject to applicable law and any written commitments. Those limits may not apply in every situation.
 
@@ -9,17 +9,15 @@ Five optional Discord Phoenix plugins for Windows x64 with Sunbird. AlwaysAnimat
 
 | Plugin | Version | What changes |
 | --- | --- | --- |
-| [AlwaysAnimate](AlwaysAnimate) | 0.1.6 | Animated server icons and banners play without hovering. Matching loops stay in sync. |
-| [RoleColorEverywhere](RoleColorEverywhere) | 0.3.0 | Voice names and posted @mentions use role colors and gradients. Updated role colors refresh in batches. Regular messages keep their text color. |
+| [AlwaysAnimate](AlwaysAnimate) | 0.1.7 | Animated server icons and banners play without hovering. Matching loops stay in sync. |
+| [RoleColorEverywhere](RoleColorEverywhere) | 0.4.0 | Voice names and @mentions use role colors. Optional switches cover member list headings, reactions and poll voters. Regular messages keep their text color. |
 | [Radiation Members](RadiationMembers) | 0.1.0 | Shows online, total and voice counts above the first role. Requires Glass 1.3.0 and Sunbird 0.8.7 or later. |
 | [Radiation Window Controls](RadiationWindowControls) | 0.2.0 | Suppresses duplicate caption buttons on Radiation Glass and adds a one-pixel Auto Fit inset when maximized. |
 | [Radiation Interface](RadiationInterface) | 0.2.2 | Hides Inbox during voice chat and the window dots over expanded images. Checks GitHub for Radiation Glass theme and font updates. |
 
 **Upgrading from the older Radiation setup?** Use your Radiation migration ZIP once before relying on the catalog. The catalog cannot retire your old startup helpers or convert the two private theme files. Running duplicate window managers or layout plugins can cause conflicts. The migration links the four original plugins to this catalog. Add Radiation Members separately if you want counts.
 
-AlwaysAnimate and RoleColorEverywhere support Phoenix **2.0.101652** and **2.0.101321**. The two window plugins target Sunbird 0.8.6 on Windows x64. New Phoenix builds can change the renderer. Check compatibility before updating.
-
-RoleColorEverywhere uses gateway events and locally cached member, role and message data. AlwaysAnimate changes animation playback. Neither plugin needs a separate login.
+AlwaysAnimate 0.1.7 and RoleColorEverywhere 0.4.0 were tested together on **Phoenix 2.0.102170** and **Sunbird 0.9.0** on Windows x64. RoleColorEverywhere requires Sunbird build 2026.12.31.0135 or later. AlwaysAnimate still checks for a supported Phoenix renderer. Check compatibility before updating.
 
 ## Radiation Glass
 
@@ -63,18 +61,20 @@ For an offline installation, extract the [Windows package](dist/radiation-glass/
 
 ### Update installed plugins
 
+**Upgrading from RoleColorEverywhere 0.3.0 or AlwaysAnimate 0.1.6?** Update Sunbird first. Choose the **Arrests-Local/Radiation-Plugins** source for `role-color-everywhere` if another catalog lists the same name. Apply both updates in **Sunbird → Updater** and restart Phoenix once when you can disconnect from voice. Only AlwaysAnimate needs a new native approval for this pair. If you trust that build, approve it when prompted.
+
 Use **Sunbird → Updater** to check for and apply published **plugin** versions. Theme updates run separately through Radiation Interface. **Reload All** reruns the copies already installed. A changed native library can require fresh approval. Restart Phoenix if the changes don't appear.
 
 To roll back, disable the affected plugin and fully quit Phoenix. Restore a previous compatible build from your backup. When downgrading the window plugins, restore the matching theme and previous helpers together.
 
 ## Build and publish
 
-The source folders contain the Windows C sources, tests, build scripts, pinned binaries and local-only JavaScript bundles. Their setup instructions are for offline installations. The catalog copies under [dist](dist) use versioned GitHub URLs to fetch the matching DLL if it isn't already cached. Sunbird checks the script against the index and each DLL against its script's SHA-256.
+The catalog under [dist](dist) distributes RoleColorEverywhere as a single WebAssembly component. The three native plugins use versioned GitHub URLs to fetch the matching DLL if it isn't already cached. Sunbird checks the plugin against the index and each DLL against its script's SHA-256.
 
-1. Bump the changed plugin's source version and update its README. For RoleColorEverywhere, edit `role-color-everywhere.js.in`. Use the plugin's `compile.ps1` with Zig 0.15.2 and the Windows SDK for native rebuilds. For the two window plugins use `compile-window.ps1` and `test-window.ps1` at the repository root. For role plugin JavaScript changes, regenerate its bundle with `node build.cjs` in that folder.
-2. With Node.js 24, run `node --test window.test.mjs theme-update.test.mjs RoleColorEverywhere/*.test.mjs RadiationMembers/*.test.mjs` at the repository root. Run the [font checks](RadiationMembers/README.md#development) for changes to the counter row and `pwsh -NoProfile -File test-theme-native.ps1` for the temporary-profile update and recovery checks. Test the native changes against each supported Phoenix build before publishing.
+1. Bump the changed plugin's source version and update its README. Follow the [role plugin build instructions](RoleColorEverywhere#development) for WebAssembly. For AlwaysAnimate use its `compile.ps1` with Zig 0.15.2 and the Windows SDK. For the two window plugins use `compile-window.ps1` and `test-window.ps1` at the repository root.
+2. Run `node --test window.test.mjs theme-update.test.mjs RoleColorEverywhere/*.test.mjs RoleColorEverywhere/legacy/*.test.mjs RadiationMembers/*.test.mjs` at the repository root with Node.js 22 or 24. Run the [font checks](RadiationMembers/README.md#development) for changes to the counter row and `pwsh -NoProfile -File test-theme-native.ps1` for the temporary-profile update and recovery checks. Test the native changes against each supported Phoenix build before publishing.
 3. Run `node catalog.mjs` then `node catalog.mjs --check`. Review the new version directory and `external.json`. Published version directories should remain unchanged.
-4. Commit the source, versioned files and updated index together on `main`. Verify the published URLs and hashes. Sunbird checks the script's version to decide when to offer an update.
+4. Commit the source, versioned files and updated index together on `main`. Verify the published URLs and hashes. Sunbird checks the plugin version to decide when to offer an update.
 
 ## Theme releases
 
