@@ -1,16 +1,17 @@
 # Radiation Plugins for Sunbird
 
 > [!WARNING]
-> **Use at your own risk.** AlwaysAnimate, Radiation Window Controls and Radiation Interface run native code with Discord's access to your computer and account. RoleColorEverywhere 0.4.0 uses Sunbird's built-in role colors through WebAssembly. Radiation Members uses JavaScript and reads server counts and voice events. A bad or incompatible build can cause crashes, data loss or exposure of private information. Client modifications can put your account at risk. Review [Discord's Terms](https://discord.com/terms), back up your settings and approve only builds you trust.
+> **Use at your own risk.** AlwaysAnimate, Radiation Mentions, Radiation Window Controls and Radiation Interface run native code with Discord's access to your computer and account. RoleColorEverywhere 0.4.0 uses Sunbird's built-in role colors through WebAssembly. Radiation Members uses JavaScript and reads server counts and voice events. A bad or incompatible build can cause crashes, data loss or exposure of private information. Client modifications can put your account at risk. Review [Discord's Terms](https://discord.com/terms), back up your settings and approve only builds you trust.
 >
 > **[GNU GPL version 3 only](LICENSE) · No warranty.** The software is provided as is. Sections 15–17 of the license disclaim warranties and limit the liability of copyright holders and contributors for damages, subject to applicable law and any written commitments. Those limits may not apply in every situation.
 
-Five optional Discord Phoenix plugins for Windows x64 with Sunbird. AlwaysAnimate and RoleColorEverywhere work with any theme. The three Radiation plugins extend [Radiation Glass](RadiationGlass), which can update automatically through Radiation Interface.
+Six optional Discord Phoenix plugins for Windows x64 with Sunbird. AlwaysAnimate, RoleColorEverywhere and Radiation Mentions work with any theme. The other three plugins extend [Radiation Glass](RadiationGlass), which can update automatically through Radiation Interface.
 
 | Plugin | Version | What changes |
 | --- | --- | --- |
 | [AlwaysAnimate](AlwaysAnimate) | 0.1.7 | Animated server icons and banners play without hovering. Matching loops stay in sync. |
 | [RoleColorEverywhere](RoleColorEverywhere) | 0.4.0 | Voice names and @mentions use role colors. Optional switches cover member list headings, reactions and poll voters. Regular messages keep their text color. |
+| [Radiation Mentions](RadiationMentions) | 0.1.1 | Restores role colors and gradients on posted @mentions that all appear in one color. Requires Phoenix 2.0.102170 and a restart after native approval. |
 | [Radiation Members](RadiationMembers) | 0.1.0 | Shows online, total and voice counts above the first role. Requires Glass 1.3.0 and Sunbird 0.8.7 or later. |
 | [Radiation Window Controls](RadiationWindowControls) | 0.2.0 | Suppresses duplicate caption buttons on Radiation Glass and adds a one-pixel Auto Fit inset when maximized. |
 | [Radiation Interface](RadiationInterface) | 0.2.2 | Hides Inbox during voice chat and the window dots over expanded images. Checks GitHub for Radiation Glass theme and font updates. |
@@ -53,6 +54,10 @@ For an offline installation, extract the [Windows package](dist/radiation-glass/
 
 ## Get updates
 
+### Restore colors on posted @mentions
+
+On Phoenix 2.0.102170 with Sunbird 0.9.0, keep RoleColorEverywhere 0.4.0 for voice colors. If posted @mentions all appear in one color, refresh the [catalog](#add-the-catalog) and install **radiation-mentions** separately. Enable it, review the native-code prompt and restart Phoenix after approval. [Setup and compatibility](RadiationMentions#install).
+
 ### Add member counts to an existing setup
 
 1. Use Sunbird 0.8.7 or later. Open **Sunbird → Plugins → Radiation Interface** and select **Check for theme updates now**. Confirm that Radiation Glass is active and at least version 1.3.0.
@@ -69,7 +74,7 @@ To roll back, disable the affected plugin and fully quit Phoenix. Restore a prev
 
 ## Build and publish
 
-The catalog under [dist](dist) distributes RoleColorEverywhere as a single WebAssembly component. The three native plugins use versioned GitHub URLs to fetch the matching DLL if it isn't already cached. Sunbird checks the plugin against the index and each DLL against its script's SHA-256.
+The catalog under [dist](dist) distributes RoleColorEverywhere as a single WebAssembly component. The four native plugins use versioned GitHub URLs to fetch the matching DLL if it isn't already cached. Sunbird checks the plugin against the index and each DLL against its script's SHA-256. See the [Radiation Mentions build and checks](RadiationMentions#offline-install-and-build) when releasing that plugin.
 
 1. Bump the changed plugin's source version and update its README. Follow the [role plugin build instructions](RoleColorEverywhere#development) for WebAssembly. For AlwaysAnimate use its `compile.ps1` with Zig 0.15.2 and the Windows SDK. For the two window plugins use `compile-window.ps1` and `test-window.ps1` at the repository root.
 2. Run `node --test window.test.mjs theme-update.test.mjs RoleColorEverywhere/*.test.mjs RoleColorEverywhere/legacy/*.test.mjs RadiationMembers/*.test.mjs` at the repository root with Node.js 22 or 24. Run the [font checks](RadiationMembers/README.md#development) for changes to the counter row and `pwsh -NoProfile -File test-theme-native.ps1` for the temporary-profile update and recovery checks. Test the native changes against each supported Phoenix build before publishing.

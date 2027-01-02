@@ -36,6 +36,18 @@
     "sha256": "321ba08a01cb30ea7ee07b39e47e18ae12b950128e4126697ccbb66d304ea751"
   },
   {
+    "name": "radiation-mentions",
+    "version": "0.1.1",
+    "platform": [
+      "windows-x86_64"
+    ],
+    "format": "js",
+    "description": "Restore role colors and gradients on posted server @mentions in Phoenix 2.0.102170. Restart Phoenix after approval.",
+    "warning": "Only for Phoenix 2.0.102170 with Sunbird 0.9.0 on Windows x64. Reads cached mentions and roles. Restart after approval. Native code runs inside Discord. Crashes, data loss and account restrictions are possible. Use at your own risk. GPL-3.0-only, no warranty. See LICENSE sections 15-17.",
+    "url": "https://raw.githubusercontent.com/Arrests-Local/Radiation-Plugins/main/dist/radiation-mentions/0.1.1/radiation-mentions.js",
+    "sha256": "3a2babd5cc53dc966c5675d96576c0a1223b9a79f4235ae3b297d36f54d344ac"
+  },
+  {
     "name": "role-color-everywhere",
     "version": "0.4.0",
     "platform": [

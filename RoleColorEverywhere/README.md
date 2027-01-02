@@ -14,6 +14,8 @@ Radiation asks Sunbird to apply role colors to voice names and @mentions. Regula
 3. Check that the plugin is enabled. When upgrading from the old native version, fully quit and relaunch Phoenix once to unload the previous library. This disconnects voice.
 4. Open a server with colored roles. Look for colored voice names and a colored @mention surrounded by ordinary text. You can turn either feature off independently.
 
+If posted @mentions still appear in one color on Phoenix 2.0.102170, check **Accessibility → Role Colors → In names**. The optional [Radiation Mentions](../RadiationMentions) add-on handles posted mentions separately. It requires native approval and a restart. RoleColorEverywhere itself remains WebAssembly-only.
+
 For an offline install, fully quit Phoenix. Back up any previous `role-color-everywhere.js` or `role-color-everywhere.wasm` outside Sunbird's plugins directory. Place only the [new component](role-color-everywhere.wasm) there and enable it under Plugins after launching Phoenix. Use the catalog for future updates.
 
 ## What changed

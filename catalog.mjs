@@ -14,7 +14,8 @@ const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 const plugins = [
   ['AlwaysAnimate', 'always-animate', 'always-animate.dll', 'localOnly'],
   ['RadiationWindowControls', 'radiation-window-controls', 'radiation-window-controls.dll', 'localOnly'],
-  ['RadiationInterface', 'radiation-interface', 'radiation-interface.dll', 'localOnly']
+  ['RadiationInterface', 'radiation-interface', 'radiation-interface.dll', 'localOnly'],
+  ['RadiationMentions', 'radiation-mentions', 'mentions.dll', 'localOnly']
 ];
 
 function output(path, data, immutable) {
@@ -51,7 +52,8 @@ const index = plugins.map(([dir, name, dll, locator]) => {
   return {
     name, version, platform:['windows-x86_64'], format:'js',
     description:original.match(/^\/\/ @description (.+)$/m)[1].trim(),
-    warning:'Native code runs inside Discord. Crashes, data loss and account restrictions are possible. Use at your own risk. GPL-3.0-only, no warranty. See LICENSE sections 15-17.',
+    warning:(name === 'radiation-mentions' ? 'Only for Phoenix 2.0.102170 with Sunbird 0.9.0 on Windows x64. Reads cached mentions and roles. Restart after approval. ' : '') +
+      'Native code runs inside Discord. Crashes, data loss and account restrictions are possible. Use at your own risk. GPL-3.0-only, no warranty. See LICENSE sections 15-17.',
     url:url + name + '.js', sha256:hash(js)
   };
 });
